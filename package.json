@@ -1,0 +1,13 @@
+{
+  "name": "mizo-ural-owners-app",
+  "version": "2.0.0",
+  "description": "Mizo Russian Ural Owners bilingual marketplace with SQLite database, file uploads, inventory management, WhatsApp links, CSV/PDF exports, and customizable branding.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --no-warnings server.js",
+    "dev": "node --no-warnings --watch server.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

@@ -1,0 +1,8 @@
+.git
+.gitignore
+data
+uploads
+storage
+node_modules
+*.log
+README.md

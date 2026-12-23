@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: mizo-ural-owners
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: DATA_DIR
+        value: /storage/data
+      - key: UPLOADS_DIR
+        value: /storage/uploads
+    # Note: To persist SQLite DB & uploaded images across restarts on Render,
+    # upgrade plan to "starter" and uncomment the disk block below:
+    # disk:
+    #   name: mizo-ural-storage
+    #   mountPath: /storage
+    #   sizeGB: 1

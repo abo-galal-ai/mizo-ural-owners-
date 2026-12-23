@@ -1,0 +1,2279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ميزو ملاك الاورال الروسي | Mizo Russian Ural Owners</title>
+  <meta name="description" content="سوق وتطبيق مجتمع ميزو ملاك الدراجة النارية الروسية أورال لبيع وشراء وتداول الدراجات وقطع الغيار مع إدارة المخزون اللحظي والواتساب والفواتير." />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--foreground);
+      min-height: 100%;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .card-lift {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .modal-backdrop {
+      background: rgba(0, 0, 0, 0.56);
+      backdrop-filter: blur(3px);
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    input, select, textarea {
+      color: var(--foreground);
+      background-color: var(--background);
+      border-color: var(--border);
+    }
+    input::placeholder, textarea::placeholder { color: var(--placeholder); }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 22%, transparent);
+    }
+    .wa-btn {
+      background-color: #16a34a;
+      color: #ffffff;
+    }
+    .wa-btn:hover { background-color: #15803d; }
+
+    /* Clean Print Styles for Invoices */
+    @media print {
+      body * { visibility: hidden; }
+      #invoicePrintArea, #invoicePrintArea * { visibility: visible; }
+      #invoicePrintArea {
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100% !important;
+        max-width: none !important;
+        max-height: none !important;
+        overflow: visible !important;
+        border: none !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+        color: #111827 !important;
+        padding: 24px !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 border-b border-[var(--card-border)] bg-[var(--card)]/95 backdrop-blur no-print">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6">
+      <div class="flex items-center justify-between gap-2 py-2.5">
+        <!-- Brand -->
+        <button id="brandBtn" type="button" class="flex items-center gap-2.5 min-w-0 text-start">
+          <div id="brandLogoBox" class="w-10 h-10 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shrink-0 shadow-sm overflow-hidden">
+            <!-- Populated by JS -->
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span id="appTitle" class="font-bold text-sm sm:text-base leading-tight truncate text-[var(--foreground)]">ميزو ملاك الاورال الروسي</span>
+              <span id="modeBadge" class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] shrink-0"></span>
+            </div>
+            <div id="appSubtitle" class="text-xs text-[var(--muted-foreground)] truncate">سوق الدراجات وقطع الغيار وإدارة المخزون</div>
+          </div>
+        </button>
+
+        <!-- Desktop Search -->
+        <div class="hidden md:flex flex-1 max-w-md mx-4 relative">
+          <svg viewBox="0 0 24 24" class="w-4 h-4 text-[var(--muted-foreground)] absolute top-1/2 -translate-y-1/2 start-3 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+          </svg>
+          <input id="globalSearch" type="search" class="w-full ps-9 pe-3 py-2 text-sm rounded-lg border border-[var(--border)] bg-[var(--background)]" placeholder="ابحث عن أورال، كاربراتير، فتيس، كود القطعة..." />
+        </div>
+
+        <!-- Header Actions -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <a id="headerWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center justify-center w-8 h-8 rounded-lg wa-btn transition" title="WhatsApp Support">
+            <svg viewBox="0 0 24 24" class="w-4 h-4 fill-current" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6A12 12 0 0 0 12 24c6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.5-8.5zM12 22c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.9 9.9 0 0 1 2 12C2 6.5 6.5 2 12 2c2.7 0 5.2 1 7.1 2.9A9.9 9.9 0 0 1 22 12c0 5.5-4.5 10-10 10zm5.5-7.4c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-.9 1.1-.3.2-.6.1a8.2 8.2 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.5-.5c.2-.2.2-.3.3-.5s.1-.4 0-.5-.7-1.7-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3 2 3.1 4.9 4.3c.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4s-.3-.2-.6-.4z"/></svg>
+          </a>
+          <button id="currencyToggle" type="button" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition">ج.م</button>
+          <button id="langToggle" type="button" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition">EN</button>
+          <button id="cartBtn" type="button" class="relative flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition" aria-label="Cart">
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/>
+              <path d="M2.5 3.5h3l2.2 11a2 2 0 0 0 2 1.5h7.8a2 2 0 0 0 2-1.5l1.5-7H6.5"/>
+            </svg>
+            <span id="cartCountBadge" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold tabular-nums">0</span>
+          </button>
+          <button id="openSellBtn" type="button" class="flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition shadow-sm">
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            <span id="sellBtnLabel" class="hidden sm:inline">أضف منتج</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav id="mainNav" class="flex items-center gap-1 overflow-x-auto no-scrollbar border-t border-[var(--card-border)] pt-1.5 pb-1.5 text-xs sm:text-sm" aria-label="Main navigation"></nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 pb-20 no-print">
+    <div id="viewContainer" class="fade-in"></div>
+  </main>
+
+  <!-- Modals -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-4 modal-backdrop no-print" role="dialog" aria-modal="true">
+    <div id="productModalBody" class="w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-2xl bg-[var(--card)] border border-[var(--border)] shadow-2xl"></div>
+  </div>
+
+  <div id="sellModal" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-4 modal-backdrop no-print" role="dialog" aria-modal="true">
+    <div id="sellModalBody" class="w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-2xl bg-[var(--card)] border border-[var(--border)] shadow-2xl"></div>
+  </div>
+
+  <div id="cartModal" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-4 modal-backdrop no-print" role="dialog" aria-modal="true">
+    <div id="cartModalBody" class="w-full max-w-xl max-h-[92vh] overflow-y-auto rounded-2xl bg-[var(--card)] border border-[var(--border)] shadow-2xl"></div>
+  </div>
+
+  <div id="offerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-4 modal-backdrop no-print" role="dialog" aria-modal="true">
+    <div id="offerModalBody" class="w-full max-w-md max-h-[92vh] overflow-y-auto rounded-2xl bg-[var(--card)] border border-[var(--border)] shadow-2xl"></div>
+  </div>
+
+  <div id="invoiceModal" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-4 modal-backdrop" role="dialog" aria-modal="true">
+    <div id="invoicePrintArea" class="w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-2xl bg-[var(--card)] border border-[var(--border)] shadow-2xl"></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-4 start-1/2 -translate-x-1/2 rtl:translate-x-1/2 z-[60] hidden max-w-[92vw] px-4 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--card)] shadow-xl text-sm font-medium items-center gap-2 no-print"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'mizo_ural_owners_v2';
+      let apiMode = false; // Automatically flips true when served by server.js with /api/health
+
+      const WA_ICON = `<svg viewBox="0 0 24 24" class="w-3.5 h-3.5 fill-current shrink-0" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6A12 12 0 0 0 12 24c6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.5-8.5zM12 22c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.9 9.9 0 0 1 2 12C2 6.5 6.5 2 12 2c2.7 0 5.2 1 7.1 2.9A9.9 9.9 0 0 1 22 12c0 5.5-4.5 10-10 10zm5.5-7.4c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-.9 1.1-.3.2-.6.1a8.2 8.2 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.6l.5-.5c.2-.2.2-.3.3-.5s.1-.4 0-.5-.7-1.7-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3 2 3.1 4.9 4.3c.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4s-.3-.2-.6-.4z"/></svg>`;
+
+      /* ==================== TRANSLATIONS ==================== */
+      const I18N = {
+        ar: {
+          modeLive: 'متصل بقاعدة البيانات',
+          modeLocal: 'حفظ محلي',
+          searchPlaceholder: 'ابحث عن أورال، كاربراتير، فتيس، كود القطعة...',
+          sellBtn: 'أضف منتج',
+          currencyLabel: 'ج.م',
+          langToggle: 'EN',
+          currencyCode: 'ج.م',
+          nav: {
+            market: 'السوق',
+            inventory: 'إدارة المخزون',
+            myListings: 'إعلاناتي',
+            orders: 'الطلبات والعروض',
+            members: 'الأعضاء',
+            settings: 'الإعدادات'
+          },
+          heroDesc: 'بيع، شراء، تداول وبدل الدراجات النارية الروسية وقطع الغيار الأصلية — مع متابعة المخزون الفعلي وتواصل واتساب مباشر وفواتير جاهزة للطباعة.',
+          heroAddBtn: 'اعرض منتجك أو قطعتك للبيع',
+          heroStockBtn: 'متابعة المخزون',
+          heroWaBtn: 'تواصل واتساب الجروب',
+          statProducts: 'منتج معروض',
+          statUnits: 'قطعة في المخزون',
+          statLowStock: 'تنبيه مخزون منخفض',
+          statSales: 'عملية بيع مكتملة',
+          statValue: 'قيمة المخزون',
+          filtersToggle: 'الفلاتر والترتيب',
+          allConditions: 'كل الحالات',
+          allStock: 'كل حالات المخزون',
+          inStockOnly: 'متوفر فقط',
+          lowStockOnly: 'مخزون منخفض',
+          outOfStockOnly: 'نفذت الكمية',
+          allModels: 'كل الموديلات',
+          sortNewest: 'الأحدث',
+          sortPriceLow: 'الأقل سعراً',
+          sortPriceHigh: 'الأعلى سعراً',
+          sortStockLow: 'الأقل مخزوناً',
+          resetFilters: 'مسح الفلاتر',
+          categories: {
+            all: 'الكل',
+            motorcycles: 'دراجات نارية',
+            engine: 'قطع المحرك',
+            drivetrain: 'الفتيس وناقل الحركة',
+            electrical: 'الكهرباء والإشعال',
+            body: 'الهيكل والسايد كار',
+            tires: 'الإطارات والفرامل',
+            accessories: 'إكسسوارات'
+          },
+          conditions: {
+            new: 'جديد',
+            used_excellent: 'مستعمل ممتاز',
+            used_good: 'مستعمل بحالة جيدة',
+            refurbished: 'مجدد بالكامل'
+          },
+          stockBadge: {
+            out: 'نفذت الكمية',
+            low: 'مخزون منخفض',
+            in: 'متوفر'
+          },
+          unitLabel: 'قطعة',
+          unitsLabel: 'قطع',
+          addToCart: 'أضف للسلة',
+          buyNow: 'شراء الآن',
+          makeOffer: 'تفاوض / بدل',
+          whatsapp: 'واتساب',
+          whatsappSeller: 'مراسلة البائع واتساب',
+          whatsappBuyer: 'مراسلة المشتري واتساب',
+          sellerLabel: 'البائع',
+          modelLabel: 'الموديل المتوافق',
+          locationLabel: 'المدينة',
+          skuLabel: 'كود القطعة',
+          stockLabel: 'المخزون المتاح',
+          qtyLabel: 'الكمية',
+          phoneLabel: 'الهاتف',
+          noResults: 'لا توجد منتجات مطابقة لبحثك',
+          noResultsDesc: 'جرّب تغيير كلمات البحث أو إزالة الفلاتر، أو أضف منتجاً جديداً.',
+          edit: 'تعديل',
+          delete: 'حذف',
+          pause: 'إيقاف العرض',
+          activate: 'تفعيل العرض',
+          pausedBadge: 'موقوف مؤقتاً',
+          confirmDelete: 'هل أنت متأكد من حذف هذا المنتج نهائياً؟',
+          form: {
+            addTitle: 'إضافة منتج أو قطعة غيار للبيع',
+            editTitle: 'تعديل بيانات المنتج والمخزون',
+            titleAr: 'اسم المنتج (عربي)',
+            titleEn: 'اسم المنتج (إنجليزي - اختياري)',
+            category: 'التصنيف',
+            model: 'الموديل المتوافق',
+            condition: 'الحالة',
+            price: 'السعر (جنيه مصري)',
+            stock: 'الكمية المتوفرة بالمخزون',
+            lowStockAt: 'حد تنبيه نقص المخزون',
+            sku: 'كود القطعة (اختياري)',
+            city: 'المدينة',
+            sellerName: 'اسم البائع / العضو',
+            sellerPhone: 'رقم الهاتف / واتساب',
+            description: 'وصف المنتج والملاحظات الفنية',
+            photo: 'صورة المنتج',
+            removePhoto: 'إزالة الصورة',
+            presetArt: 'أو استخدم رسم توضيحي جاهز للقطعة',
+            saveBtn: 'نشر المنتج في السوق',
+            updateBtn: 'حفظ التعديلات',
+            cancelBtn: 'إلغاء',
+            requiredErr: 'يرجى إدخال اسم المنتج وسعر وكمية صحيحة.'
+          },
+          cart: {
+            title: 'سلة المشتريات وإتمام الطلب',
+            empty: 'سلتك فارغة حالياً',
+            emptyDesc: 'تصفح الدراجات وقطع الغيار وأضف ما تحتاجه لإتمام الشراء.',
+            subtotal: 'إجمالي المنتجات',
+            shipping: 'الشحن والتوصيل',
+            free: 'مجاني',
+            total: 'الإجمالي النهائي',
+            deliveryMethod: 'طريقة الاستلام',
+            pickup: 'استلام يدوي من البائع (مجاني)',
+            egyptShip: 'شحن لجميع محافظات مصر',
+            buyerName: 'اسم المشتري',
+            buyerPhone: 'رقم هاتف / واتساب المشتري',
+            buyerCity: 'المحافظة / العنوان',
+            paymentMethod: 'طريقة الدفع',
+            cod: 'الدفع عند الاستلام',
+            vodafone: 'فودافون كاش',
+            instapay: 'إنستاباي (InstaPay)',
+            bank: 'تحويل بنكي',
+            completeBtn: 'تأكيد الشراء وخصم المخزون',
+            maxStockHit: 'الحد الأقصى المتوفر في المخزون',
+            orderSuccess: 'تم تأكيد الطلب بنجاح وتحديث المخزون!',
+            missingBuyer: 'يرجى إدخال اسم ورقم هاتف المشتري.'
+          },
+          offer: {
+            title: 'تقديم عرض سعر أو طلب بدل (تداول)',
+            typeLabel: 'نوع العرض',
+            priceOffer: 'عرض سعر جديد',
+            tradeOffer: 'عرض بدل بقطعة / دراجة',
+            amountLabel: 'السعر المقترح (ج.م)',
+            qtyLabel: 'الكمية المطلوبة',
+            tradeDesc: 'تفاصيل القطعة المعروضة للبدل أو ملاحظتك للبائع',
+            submitBtn: 'إرسال العرض للبائع',
+            sentMsg: 'تم إرسال عرضك بنجاح!',
+            status: { pending: 'قيد المراجعة', accepted: 'مقبول', rejected: 'مرفوض' },
+            accept: 'قبول العرض',
+            reject: 'رفض',
+            acceptedMsg: 'تم قبول العرض وتسجيله في الطلبات!'
+          },
+          inventory: {
+            title: 'لوحة إدارة المخزون لجميع المنتجات',
+            desc: 'تحكم سريع في الكميات المتوفرة، تصدير Excel/CSV، متابعة النواقص، وسجل الحركات.',
+            searchPlaceholder: 'ابحث باسم المنتج أو كود القطعة...',
+            colProduct: 'المنتج / الكود',
+            colCategory: 'التصنيف',
+            colPrice: 'السعر',
+            colStock: 'المخزون',
+            colStatus: 'الحالة',
+            colActions: 'إجراءات',
+            exportCsv: 'تصدير المخزون Excel/CSV',
+            exportLogsCsv: 'تصدير سجل الحركات CSV',
+            logsTitle: 'سجل حركات المخزون الأخيرة',
+            noLogs: 'لا توجد حركات مسجلة بعد',
+            resetDemo: 'إعادة ضبط البيانات',
+            resetConfirm: 'سيتم إعادة تحميل جميع المنتجات والطلبات الافتراضية. هل تريد المتابعة؟',
+            logTypes: {
+              sale: 'خصم بيع',
+              restock: 'تزويد مخزون',
+              manual: 'تعديل يدوي',
+              create: 'إضافة منتج',
+              offer: 'قبول عرض'
+            }
+          },
+          myListings: {
+            title: 'إعلانات ومنتجات العضو الحالي',
+            activeMember: 'العضو النشط حالياً',
+            empty: 'لم تقم بعرض أي منتجات بعد تحت هذا الحساب',
+            emptyDesc: 'اضغط على زر «أضف منتج» لنشر دراجة أو قطعة غيار وبدء التداول وإدارة مخزونها.',
+            switchTip: 'يمكنك تبديل العضو النشط من تبويب الأعضاء لتجربة البيع والشراء بين أعضاء مختلفين.'
+          },
+          ordersTab: {
+            ordersTitle: 'سجل طلبات البيع والشراء',
+            offersTitle: 'عروض التفاوض والتداول والبدل',
+            exportOrders: 'تصدير الطلبات CSV',
+            printInvoice: 'طباعة / PDF فاتورة',
+            noOrders: 'لا توجد عمليات شراء مكتملة بعد',
+            noOrdersDesc: 'عند إتمام أي عملية شراء من السلة، ستظهر الفاتورة هنا ويتم خصم الكمية من المخزون تلقائياً.',
+            noOffers: 'لا توجد عروض تفاوض أو بدل حالياً',
+            buyer: 'المشتري',
+            statusCompleted: 'مكتمل — تم الخصم من المخزون'
+          },
+          invoice: {
+            title: 'فاتورة بيع / إيصال استلام',
+            orderId: 'رقم الفاتورة',
+            date: 'التاريخ',
+            buyer: 'بيانات المشتري',
+            payment: 'طريقة الدفع',
+            delivery: 'طريقة الاستلام',
+            item: 'المنتج / قطعة الغيار',
+            qty: 'الكمية',
+            unitPrice: 'سعر الوحدة',
+            lineTotal: 'الإجمالي',
+            shipping: 'الشحن',
+            grandTotal: 'الإجمالي النهائي',
+            printBtn: 'طباعة / حفظ PDF',
+            closeBtn: 'إغلاق',
+            thanks: 'شكراً لتعاملكم مع مجتمع ميزو ملاك الاورال الروسي!'
+          },
+          membersTab: {
+            title: 'دليل أعضاء مجتمع ميزو ملاك الأورال',
+            desc: 'اختر الحساب النشط لتجربة البيع والشراء كعضو مختلف، أو أضف عضواً جديداً وتواصل عبر واتساب.',
+            currentBadge: 'الحساب النشط',
+            switchBtn: 'التبديل لهذا العضو',
+            listingsCount: 'منتج معروض',
+            garageLabel: 'دراجته',
+            editProfileTitle: 'إضافة عضو جديد للمجتمع',
+            namePlaceholder: 'اسم العضو',
+            cityPlaceholder: 'المحافظة / المدينة',
+            phonePlaceholder: 'رقم الهاتف / واتساب',
+            garagePlaceholder: 'موديل الأورال (مثال: Ural Gear Up 750)',
+            saveProfile: 'حفظ العضو',
+            memberAdded: 'تم إضافة العضو وتفعيله!'
+          },
+          settingsTab: {
+            title: 'إعدادات التطبيق والشعار والأسعار والموديلات',
+            desc: 'خصّص اسم التطبيق، ارفع الشعار الخاص بك، عدّل سعر الصرف ورسوم الشحن ورقم واتساب الجروب، وأدر قائمة موديلات الأورال.',
+            brandSection: 'الهوية والشعار والتواصل',
+            appNameAr: 'اسم التطبيق (عربي)',
+            appNameEn: 'اسم التطبيق (إنجليزي)',
+            appSubAr: 'الوصف المختصر (عربي)',
+            appSubEn: 'الوصف المختصر (إنجليزي)',
+            supportWa: 'رقم واتساب الجروب / الإدارة',
+            usdRate: 'سعر صرف الدولار (ج.م لكل 1$)',
+            shippingFee: 'رسوم الشحن داخل مصر (ج.م)',
+            customLogo: 'شعار التطبيق المخصص',
+            resetLogo: 'استعادة الشعار الافتراضي',
+            saveBtn: 'حفظ الإعدادات',
+            savedMsg: 'تم حفظ الإعدادات بنجاح!',
+            modelsSection: 'إدارة قائمة موديلات الأورال',
+            addModelPlaceholder: 'أضف موديل جديد (مثال: Ural M-61 1959)',
+            addModelBtn: 'إضافة موديل',
+            backupSection: 'النسخ الاحتياطي وقاعدة البيانات',
+            backupDesc: 'صدّر جميع البيانات (المنتجات، المخزون، الأعضاء، الطلبات، العروض، الإعدادات) كملف JSON أو استورد نسخة سابقة.',
+            exportBackup: 'تصدير نسخة احتياطية JSON',
+            importBackup: 'استيراد نسخة احتياطية',
+            importOk: 'تم استيراد النسخة الاحتياطية بنجاح!',
+            importErr: 'ملف النسخة الاحتياطية غير صالح.'
+          },
+          toasts: {
+            addedCart: 'تمت الإضافة إلى السلة',
+            productCreated: 'تم نشر المنتج وإضافته للمخزون بنجاح',
+            productUpdated: 'تم تحديث بيانات المنتج',
+            productDeleted: 'تم حذف المنتج',
+            stockUpdated: 'تم تحديث كمية المخزون',
+            outOfStock: 'عذراً، هذا المنتج غير متوفر حالياً بالمخزون',
+            dataReset: 'تمت إعادة ضبط البيانات التجريبية',
+            exportedCsv: 'تم تحميل ملف CSV بنجاح'
+          }
+        },
+        en: {
+          modeLive: 'Live SQLite DB',
+          modeLocal: 'Local Storage',
+          searchPlaceholder: 'Search Ural bikes, carburetor, gearbox, SKU...',
+          sellBtn: 'List Product',
+          currencyLabel: 'EGP',
+          langToggle: 'عربي',
+          currencyCode: 'EGP',
+          nav: {
+            market: 'Marketplace',
+            inventory: 'Inventory',
+            myListings: 'My Listings',
+            orders: 'Orders & Offers',
+            members: 'Members',
+            settings: 'Settings'
+          },
+          heroDesc: 'Buy, sell, and trade Russian Ural motorcycles and genuine spare parts — with real-time stock tracking, direct WhatsApp chat, and printable PDF invoices.',
+          heroAddBtn: 'List Your Bike or Part',
+          heroStockBtn: 'Manage Inventory',
+          heroWaBtn: 'Group WhatsApp',
+          statProducts: 'Listed Products',
+          statUnits: 'Units in Stock',
+          statLowStock: 'Low Stock Alerts',
+          statSales: 'Completed Sales',
+          statValue: 'Inventory Value',
+          filtersToggle: 'Filters & Sort',
+          allConditions: 'All Conditions',
+          allStock: 'All Stock Statuses',
+          inStockOnly: 'In Stock Only',
+          lowStockOnly: 'Low Stock',
+          outOfStockOnly: 'Out of Stock',
+          allModels: 'All Models',
+          sortNewest: 'Newest',
+          sortPriceLow: 'Price: Low to High',
+          sortPriceHigh: 'Price: High to Low',
+          sortStockLow: 'Lowest Stock First',
+          resetFilters: 'Reset Filters',
+          categories: {
+            all: 'All',
+            motorcycles: 'Motorcycles',
+            engine: 'Engine Parts',
+            drivetrain: 'Gearbox & Drive',
+            electrical: 'Electrical & Ignition',
+            body: 'Body & Sidecar',
+            tires: 'Tires & Brakes',
+            accessories: 'Accessories'
+          },
+          conditions: {
+            new: 'New',
+            used_excellent: 'Used - Excellent',
+            used_good: 'Used - Good',
+            refurbished: 'Fully Refurbished'
+          },
+          stockBadge: {
+            out: 'Out of Stock',
+            low: 'Low Stock',
+            in: 'In Stock'
+          },
+          unitLabel: 'unit',
+          unitsLabel: 'units',
+          addToCart: 'Add to Cart',
+          buyNow: 'Buy Now',
+          makeOffer: 'Offer / Trade',
+          whatsapp: 'WhatsApp',
+          whatsappSeller: 'WhatsApp Seller',
+          whatsappBuyer: 'WhatsApp Buyer',
+          sellerLabel: 'Seller',
+          modelLabel: 'Compatible Model',
+          locationLabel: 'City',
+          skuLabel: 'Part SKU',
+          stockLabel: 'Available Stock',
+          qtyLabel: 'Quantity',
+          phoneLabel: 'Phone',
+          noResults: 'No matching listings found',
+          noResultsDesc: 'Try adjusting your search query or filters, or post a new listing.',
+          edit: 'Edit',
+          delete: 'Delete',
+          pause: 'Pause',
+          activate: 'Activate',
+          pausedBadge: 'Paused',
+          confirmDelete: 'Are you sure you want to permanently delete this listing?',
+          form: {
+            addTitle: 'List a Motorcycle or Spare Part',
+            editTitle: 'Edit Product & Inventory',
+            titleAr: 'Product Title (Arabic)',
+            titleEn: 'Product Title (English - optional)',
+            category: 'Category',
+            model: 'Compatible Model',
+            condition: 'Condition',
+            price: 'Price (in EGP)',
+            stock: 'Available Stock Quantity',
+            lowStockAt: 'Low-Stock Alert Threshold',
+            sku: 'Part Code / SKU (optional)',
+            city: 'City / Location',
+            sellerName: 'Seller / Member Name',
+            sellerPhone: 'Phone / WhatsApp',
+            description: 'Description & Technical Notes',
+            photo: 'Product Photo',
+            removePhoto: 'Remove photo',
+            presetArt: 'Or pick a built-in Ural illustration',
+            saveBtn: 'Publish Listing',
+            updateBtn: 'Save Changes',
+            cancelBtn: 'Cancel',
+            requiredErr: 'Please enter a valid title, price, and stock quantity.'
+          },
+          cart: {
+            title: 'Shopping Cart & Checkout',
+            empty: 'Your cart is empty',
+            emptyDesc: 'Browse motorcycles and spare parts and add items to checkout.',
+            subtotal: 'Subtotal',
+            shipping: 'Shipping',
+            free: 'Free',
+            total: 'Total',
+            deliveryMethod: 'Delivery Method',
+            pickup: 'Local Pickup from Seller (Free)',
+            egyptShip: 'Shipping across Egypt',
+            buyerName: 'Buyer Name',
+            buyerPhone: 'Buyer Phone / WhatsApp',
+            buyerCity: 'City / Address',
+            paymentMethod: 'Payment Method',
+            cod: 'Cash on Delivery',
+            vodafone: 'Vodafone Cash',
+            instapay: 'InstaPay',
+            bank: 'Bank Transfer',
+            completeBtn: 'Confirm Purchase & Deduct Stock',
+            maxStockHit: 'Maximum available stock reached',
+            orderSuccess: 'Order confirmed and stock updated!',
+            missingBuyer: 'Please enter buyer name and phone number.'
+          },
+          offer: {
+            title: 'Make an Offer or Trade Proposal',
+            typeLabel: 'Offer Type',
+            priceOffer: 'Cash Price Offer',
+            tradeOffer: 'Trade / Swap Part or Bike',
+            amountLabel: 'Proposed Price (EGP)',
+            qtyLabel: 'Requested Quantity',
+            tradeDesc: 'Describe your trade item or message to the seller',
+            submitBtn: 'Send Offer',
+            sentMsg: 'Your offer has been sent!',
+            status: { pending: 'Pending', accepted: 'Accepted', rejected: 'Rejected' },
+            accept: 'Accept',
+            reject: 'Reject',
+            acceptedMsg: 'Offer accepted and logged as an order!'
+          },
+          inventory: {
+            title: 'Live Inventory Control Panel',
+            desc: 'Adjust stock counts, export Excel/CSV reports, track low-stock alerts, and audit movements.',
+            searchPlaceholder: 'Search by product name or SKU...',
+            colProduct: 'Product / SKU',
+            colCategory: 'Category',
+            colPrice: 'Price',
+            colStock: 'Stock',
+            colStatus: 'Status',
+            colActions: 'Actions',
+            exportCsv: 'Export Inventory CSV',
+            exportLogsCsv: 'Export Stock Log CSV',
+            logsTitle: 'Recent Stock Movements',
+            noLogs: 'No stock movements logged yet',
+            resetDemo: 'Reset Demo Data',
+            resetConfirm: 'This will restore default listings, members, and orders. Continue?',
+            logTypes: {
+              sale: 'Sale Deducted',
+              restock: 'Restock',
+              manual: 'Manual Edit',
+              create: 'New Listing',
+              offer: 'Offer Accepted'
+            }
+          },
+          myListings: {
+            title: 'Listings by Active Member',
+            activeMember: 'Active Member',
+            empty: 'You have not posted any listings under this account yet',
+            emptyDesc: 'Click "List Product" to publish a motorcycle or spare part and manage its stock.',
+            switchTip: 'Switch the active member in the Members tab to test buying and selling across accounts.'
+          },
+          ordersTab: {
+            ordersTitle: 'Completed Buy & Sell Orders',
+            offersTitle: 'Negotiation & Trade Offers',
+            exportOrders: 'Export Orders CSV',
+            printInvoice: 'Print / PDF Invoice',
+            noOrders: 'No completed orders yet',
+            noOrdersDesc: 'Completed purchases from the cart appear here with automatic stock deduction.',
+            noOffers: 'No offers or trade proposals yet',
+            buyer: 'Buyer',
+            statusCompleted: 'Completed — Stock Deducted'
+          },
+          invoice: {
+            title: 'Sales Invoice / Order Receipt',
+            orderId: 'Invoice #',
+            date: 'Date',
+            buyer: 'Buyer Information',
+            payment: 'Payment Method',
+            delivery: 'Delivery',
+            item: 'Product / Spare Part',
+            qty: 'Qty',
+            unitPrice: 'Unit Price',
+            lineTotal: 'Total',
+            shipping: 'Shipping',
+            grandTotal: 'Grand Total',
+            printBtn: 'Print / Save PDF',
+            closeBtn: 'Close',
+            thanks: 'Thank you for trading with Mizo Russian Ural Owners!'
+          },
+          membersTab: {
+            title: 'Mizo Ural Owners Directory',
+            desc: 'Switch active member to test trading, add new members, or chat via WhatsApp.',
+            currentBadge: 'Active',
+            switchBtn: 'Switch to Member',
+            listingsCount: 'listings',
+            garageLabel: 'Bike',
+            editProfileTitle: 'Add a New Community Member',
+            namePlaceholder: 'Member name',
+            cityPlaceholder: 'City',
+            phonePlaceholder: 'Phone / WhatsApp',
+            garagePlaceholder: 'Ural model (e.g., Ural Gear Up 750)',
+            saveProfile: 'Save Member',
+            memberAdded: 'Member added and activated!'
+          },
+          settingsTab: {
+            title: 'App Branding, Logo, Pricing & Models',
+            desc: 'Customize the app name, upload your own logo, adjust USD rate, shipping fee, support WhatsApp number, and manage Ural models.',
+            brandSection: 'Identity, Logo & Contact',
+            appNameAr: 'App Name (Arabic)',
+            appNameEn: 'App Name (English)',
+            appSubAr: 'Subtitle (Arabic)',
+            appSubEn: 'Subtitle (English)',
+            supportWa: 'Group / Admin WhatsApp Phone',
+            usdRate: 'USD Exchange Rate (EGP per $1)',
+            shippingFee: 'Egypt Shipping Fee (EGP)',
+            customLogo: 'Custom App Logo',
+            resetLogo: 'Reset Default Logo',
+            saveBtn: 'Save Settings',
+            savedMsg: 'Settings saved successfully!',
+            modelsSection: 'Manage Ural Models List',
+            addModelPlaceholder: 'Add a model (e.g., Ural M-61 1959)',
+            addModelBtn: 'Add Model',
+            backupSection: 'Backup & Database Portability',
+            backupDesc: 'Export all data (products, stock, members, orders, offers, settings) as JSON or restore a previous backup.',
+            exportBackup: 'Export JSON Backup',
+            importBackup: 'Import JSON Backup',
+            importOk: 'Backup restored successfully!',
+            importErr: 'Invalid backup JSON file.'
+          },
+          toasts: {
+            addedCart: 'Added to cart',
+            productCreated: 'Listing published and added to inventory',
+            productUpdated: 'Listing updated successfully',
+            productDeleted: 'Listing deleted',
+            stockUpdated: 'Inventory stock updated',
+            outOfStock: 'Sorry, this item is currently out of stock',
+            dataReset: 'Demo data restored',
+            exportedCsv: 'CSV file downloaded'
+          }
+        }
+      };
+
+      const DEFAULT_MODELS = [
+        'All Models / كل الموديلات',
+        'Ural Gear Up 750',
+        'Ural Tourist 650',
+        'Ural Patrol 750',
+        'Ural M-72 (Classic)',
+        'Ural M-63 / M-67',
+        'Ural cT / Solo',
+        'Dnepr / Ural 650'
+      ];
+
+      /* ==================== DEFAULT SVG EMBLEM & ARTWORK ==================== */
+      const DEFAULT_EMBLEM_SVG = `
+        <svg viewBox="0 0 40 40" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="20" cy="20" r="16" stroke-opacity="0.35" stroke-width="1.5"/>
+          <path d="M9 21h22" stroke-width="2.2"/>
+          <rect x="4.5" y="16" width="6.5" height="10" rx="1.5" fill="currentColor" fill-opacity="0.2"/>
+          <rect x="29" y="16" width="6.5" height="10" rx="1.5" fill="currentColor" fill-opacity="0.2"/>
+          <circle cx="20" cy="20" r="5" fill="currentColor" fill-opacity="0.18"/>
+          <path d="M16 11l4-3 4 3"/>
+          <path d="M16 29l4 3 4-3"/>
+        </svg>`;
+
+      const ART_KEYS = [
+        'sidecar_bike', 'classic_bike', 'engine_pistons', 'carburetor',
+        'gearbox', 'final_drive', 'ignition', 'alternator',
+        'exhaust', 'seat', 'tire', 'cables', 'shocks', 'headlamp', 'toolbox'
+      ];
+
+      function renderArtSVG(kind, idSuffix) {
+        const uid = idSuffix || Math.random().toString(36).slice(2, 7);
+        const bgMap = {
+          sidecar_bike: ['#3b4a34', '#1f281b'], classic_bike: ['#3d352e', '#1e1915'],
+          engine_pistons: ['#334155', '#17202e'], carburetor: ['#474137', '#211d18'],
+          gearbox: ['#2f3c46', '#182026'], final_drive: ['#3b3632', '#1d1a17'],
+          ignition: ['#2d3f3d', '#162120'], alternator: ['#363e4a', '#1b2027'],
+          exhaust: ['#3a3c42', '#1d1e22'], seat: ['#4c3326', '#261811'],
+          tire: ['#2e3133', '#151718'], cables: ['#343b45', '#191d23'],
+          shocks: ['#44372d', '#221a15'], headlamp: ['#3c392b', '#1e1c14'],
+          toolbox: ['#3f4d36', '#20281b']
+        };
+        const [c1, c2] = bgMap[kind] || bgMap.engine_pistons;
+        let art = '';
+        switch (kind) {
+          case 'sidecar_bike':
+            art = `<g transform="translate(0,4)"><ellipse cx="160" cy="144" rx="115" ry="9" fill="#000" fill-opacity="0.32"/><circle cx="88" cy="122" r="24" fill="#161914" stroke="#b5b2a8" stroke-width="3.5"/><circle cx="88" cy="122" r="15" fill="none" stroke="#9aa08c" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="88" cy="122" r="5" fill="#d1ccc0"/><circle cx="222" cy="122" r="24" fill="#161914" stroke="#b5b2a8" stroke-width="3.5"/><circle cx="222" cy="122" r="15" fill="none" stroke="#9aa08c" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="222" cy="122" r="5" fill="#d1ccc0"/><path d="M88 122L122 92H186L222 122" stroke="#d5ccb8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M126 78C136 66 170 64 185 75L182 88H126Z" fill="#6f805a" stroke="#c8d1b5" stroke-width="1.5"/><path d="M100 88L125 90L132 104H105Z" fill="#586646"/><rect x="136" y="96" width="38" height="22" rx="4" fill="#8b9485" stroke="#dce2d5" stroke-width="1.5"/><path d="M142 96v22M150 96v22M158 96v22M166 96v22" stroke="#424a3f" stroke-width="1.6"/><path d="M196 90L212 64L198 60" stroke="#d8d5cc" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="215" cy="76" r="8" fill="#f6e08b" stroke="#d1ccc0" stroke-width="2"/><path d="M150 118H82" stroke="#cfd4c8" stroke-width="5" stroke-linecap="round"/><path d="M116 105H186L205 112L194 128H116Z" fill="#637350" fill-opacity="0.92" stroke="#d4dcc6" stroke-width="1.6"/><path d="M180 105L186 86H194" stroke="#d8d5cc" stroke-width="2.5" fill="none"/><rect x="132" y="108" width="24" height="10" rx="2" fill="#465238"/><path d="M112 72C112 66 124 66 130 72" stroke="#2c241e" stroke-width="6" stroke-linecap="round"/><circle cx="98" cy="100" r="14" fill="#1d211b" stroke="#6f805a" stroke-width="2.5" fill-opacity="0.7"/></g>`;
+            break;
+          case 'classic_bike':
+            art = `<g transform="translate(0,4)"><ellipse cx="160" cy="144" rx="108" ry="8" fill="#000" fill-opacity="0.34"/><circle cx="88" cy="122" r="24" fill="#141414" stroke="#cfc4b2" stroke-width="3"/><circle cx="88" cy="122" r="16" stroke="#c7a56e" stroke-width="1.5" fill="none" stroke-dasharray="2.5 3.5"/><circle cx="232" cy="122" r="24" fill="#141414" stroke="#cfc4b2" stroke-width="3"/><circle cx="232" cy="122" r="16" stroke="#c7a56e" stroke-width="1.5" fill="none" stroke-dasharray="2.5 3.5"/><path d="M88 122L126 90L188 86L232 122" stroke="#d5c9b6" stroke-width="4.5" stroke-linejoin="round" fill="none"/><path d="M132 76C146 62 178 62 192 78L188 92H134Z" fill="#2a241f" stroke="#d8a95f" stroke-width="2"/><path d="M148 79L176 79" stroke="#d8a95f" stroke-width="2"/><rect x="140" y="96" width="42" height="24" rx="5" fill="#9d968a" stroke="#e2dbcf" stroke-width="1.5"/><path d="M148 96v24M156 96v24M164 96v24M172 96v24" stroke="#3c3730" stroke-width="1.8"/><path d="M168 120L84 120" stroke="#e5dfd3" stroke-width="4.5" stroke-linecap="round"/><path d="M196 86L208 62L188 58" stroke="#e5dfd3" stroke-width="3.5" stroke-linecap="round" fill="none"/><circle cx="212" cy="76" r="9" fill="#ffe699" stroke="#d8a95f" stroke-width="2.2"/><path d="M114 78C118 70 132 70 136 78" stroke="#6c3c27" stroke-width="7" stroke-linecap="round"/></g>`;
+            break;
+          case 'engine_pistons':
+            art = `<g><ellipse cx="160" cy="144" rx="90" ry="8" fill="#000" fill-opacity="0.28"/><rect x="86" y="48" width="60" height="72" rx="8" fill="url(#metal-${uid})" stroke="#e2e8f0" stroke-width="2"/><line x1="86" y1="60" x2="146" y2="60" stroke="#1e293b" stroke-width="3"/><line x1="86" y1="69" x2="146" y2="69" stroke="#1e293b" stroke-width="3"/><circle cx="116" cy="99" r="11" fill="#334155" stroke="#f8fafc" stroke-width="2"/><circle cx="116" cy="99" r="5" fill="#0f172a"/><rect x="174" y="60" width="60" height="68" rx="8" fill="url(#metal-${uid})" stroke="#cbd5e1" stroke-width="2"/><line x1="174" y1="72" x2="234" y2="72" stroke="#1e293b" stroke-width="3"/><line x1="174" y1="81" x2="234" y2="81" stroke="#1e293b" stroke-width="3"/><circle cx="204" cy="106" r="11" fill="#334155" stroke="#f8fafc" stroke-width="2"/><ellipse cx="160" cy="134" rx="54" ry="8" fill="none" stroke="#f59e0b" stroke-width="3"/></g>`;
+            break;
+          case 'carburetor':
+            art = `<g><ellipse cx="160" cy="144" rx="82" ry="8" fill="#000" fill-opacity="0.3"/><rect x="128" y="42" width="64" height="58" rx="6" fill="url(#metal-${uid})" stroke="#e7dfd1" stroke-width="2"/><rect x="138" y="28" width="44" height="16" rx="4" fill="#9c8a6b" stroke="#e7dfd1" stroke-width="1.8"/><rect x="155" y="18" width="10" height="12" rx="2" fill="#d97706"/><rect x="92" y="62" width="36" height="32" rx="5" fill="#8f897e" stroke="#e7dfd1" stroke-width="1.8"/><rect x="192" y="62" width="36" height="32" rx="5" fill="#8f897e" stroke="#e7dfd1" stroke-width="1.8"/><path d="M126 100H194L188 134C186 138 134 138 132 134Z" fill="#a8a296" stroke="#f5efe4" stroke-width="2"/><circle cx="148" cy="82" r="5" fill="#d97706"/></g>`;
+            break;
+          case 'gearbox':
+            art = `<g><ellipse cx="160" cy="144" rx="95" ry="8" fill="#000" fill-opacity="0.3"/><path d="M78 88L98 54H198L232 76L238 118L206 134H96L76 112Z" fill="url(#metal-${uid})" stroke="#dbeafe" stroke-width="2"/><circle cx="122" cy="96" r="22" fill="#334155" stroke="#cbd5e1" stroke-width="2.5"/><circle cx="122" cy="96" r="10" fill="#94a3b8"/><circle cx="182" cy="92" r="18" fill="#475569" stroke="#cbd5e1" stroke-width="2.2"/><circle cx="182" cy="92" r="7" fill="#e2e8f0"/><rect x="220" y="84" width="26" height="14" rx="3" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/></g>`;
+            break;
+          case 'final_drive':
+            art = `<g><ellipse cx="160" cy="144" rx="80" ry="8" fill="#000" fill-opacity="0.3"/><circle cx="160" cy="86" r="50" fill="url(#metal-${uid})" stroke="#e7e5e4" stroke-width="2.5"/><circle cx="160" cy="86" r="34" fill="#3f3f46" stroke="#a8a29e" stroke-width="2" stroke-dasharray="6 4"/><circle cx="160" cy="86" r="16" fill="#d6d3d1" stroke="#292524" stroke-width="2.5"/><rect x="198" y="72" width="44" height="28" rx="4" fill="#78716c" stroke="#e7e5e4" stroke-width="2"/><rect x="236" y="78" width="14" height="16" rx="2" fill="#f59e0b"/></g>`;
+            break;
+          case 'ignition':
+            art = `<g><ellipse cx="160" cy="144" rx="88" ry="8" fill="#000" fill-opacity="0.3"/><circle cx="122" cy="86" r="38" fill="#263836" stroke="#a7f3d0" stroke-width="2.2"/><circle cx="122" cy="86" r="24" fill="#0f766e" stroke="#f0fdfa" stroke-width="1.5"/><circle cx="122" cy="86" r="7" fill="#fbbf24"/><rect x="184" y="52" width="54" height="68" rx="8" fill="#1f2937" stroke="#e5e7eb" stroke-width="2"/><rect x="198" y="38" width="26" height="14" rx="3" fill="#dc2626"/><path d="M154 60L166 78L158 78L170 98" stroke="#fbbf24" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/></g>`;
+            break;
+          case 'alternator':
+            art = `<g><ellipse cx="160" cy="144" rx="88" ry="8" fill="#000" fill-opacity="0.3"/><rect x="96" y="52" width="128" height="72" rx="18" fill="url(#metal-${uid})" stroke="#e2e8f0" stroke-width="2.2"/><path d="M122 52v72M140 52v72M158 52v72M176 52v72M194 52v72" stroke="#334155" stroke-width="3"/><circle cx="224" cy="88" r="16" fill="#334155" stroke="#f59e0b" stroke-width="2.5"/><rect x="148" y="36" width="24" height="16" rx="3" fill="#b45309"/></g>`;
+            break;
+          case 'exhaust':
+            art = `<g><ellipse cx="160" cy="144" rx="108" ry="7" fill="#000" fill-opacity="0.28"/><path d="M52 54C84 54 96 76 132 76H246C258 76 264 68 272 68V94C264 94 258 88 246 88H126C86 88 76 66 52 66Z" fill="url(#metal-${uid})" stroke="#f8fafc" stroke-width="1.8"/><path d="M56 106C88 106 100 120 138 120H242C254 120 260 112 268 112V134C260 134 254 128 242 128H132C94 128 84 114 56 114Z" fill="url(#metal-${uid})" stroke="#e2e8f0" stroke-width="1.8"/></g>`;
+            break;
+          case 'seat':
+            art = `<g><ellipse cx="160" cy="144" rx="92" ry="8" fill="#000" fill-opacity="0.32"/><path d="M76 114L94 58C98 48 112 44 128 44H192C208 44 222 48 226 58L244 114Z" fill="#7c4a2d" stroke="#d6a57c" stroke-width="2.2"/><path d="M68 108C68 100 78 96 92 96H228C242 96 252 100 252 108V124C252 132 242 136 228 136H92C78 136 68 132 68 124Z" fill="#633820" stroke="#e0b58e" stroke-width="2.2"/><path d="M126 44V96M160 44V96M194 44V96" stroke="#452412" stroke-width="2.2" stroke-dasharray="4 3"/></g>`;
+            break;
+          case 'tire':
+            art = `<g><ellipse cx="160" cy="144" rx="70" ry="7" fill="#000" fill-opacity="0.34"/><circle cx="160" cy="84" r="56" fill="#18181b" stroke="#52525b" stroke-width="6" stroke-dasharray="9 6"/><circle cx="160" cy="84" r="48" fill="#27272a" stroke="#09090b" stroke-width="3"/><circle cx="160" cy="84" r="30" fill="#71717a" stroke="#e4e4e7" stroke-width="3"/><circle cx="160" cy="84" r="9" fill="#d4d4d8"/></g>`;
+            break;
+          case 'cables':
+            art = `<g><ellipse cx="160" cy="144" rx="88" ry="8" fill="#000" fill-opacity="0.28"/><circle cx="160" cy="84" r="44" fill="none" stroke="#1f2937" stroke-width="12"/><circle cx="160" cy="84" r="44" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 4"/><circle cx="160" cy="84" r="32" fill="none" stroke="#374151" stroke-width="8"/><rect x="86" y="114" width="38" height="8" rx="3" fill="#f59e0b"/><rect x="196" y="114" width="38" height="8" rx="3" fill="#f59e0b"/></g>`;
+            break;
+          case 'shocks':
+            art = `<g><ellipse cx="160" cy="144" rx="80" ry="7" fill="#000" fill-opacity="0.3"/><g transform="translate(106,24) rotate(-8)"><circle cx="20" cy="12" r="9" fill="#94a3b8" stroke="#f8fafc" stroke-width="2"/><rect x="12" y="21" width="16" height="84" rx="4" fill="#475569" stroke="#e2e8f0" stroke-width="1.5"/><path d="M6 34H34M6 45H34M6 56H34M6 67H34M6 78H34M6 89H34" stroke="#f59e0b" stroke-width="5.5" stroke-linecap="round"/><circle cx="20" cy="112" r="9" fill="#94a3b8" stroke="#f8fafc" stroke-width="2"/></g><g transform="translate(184,22) rotate(8)"><circle cx="20" cy="12" r="9" fill="#94a3b8" stroke="#f8fafc" stroke-width="2"/><rect x="12" y="21" width="16" height="84" rx="4" fill="#475569" stroke="#e2e8f0" stroke-width="1.5"/><path d="M6 34H34M6 45H34M6 56H34M6 67H34M6 78H34M6 89H34" stroke="#f59e0b" stroke-width="5.5" stroke-linecap="round"/><circle cx="20" cy="112" r="9" fill="#94a3b8" stroke="#f8fafc" stroke-width="2"/></g></g>`;
+            break;
+          case 'headlamp':
+            art = `<g><ellipse cx="160" cy="144" rx="74" ry="8" fill="#000" fill-opacity="0.32"/><circle cx="160" cy="84" r="50" fill="#2c2a24" stroke="#e5e7eb" stroke-width="5"/><circle cx="160" cy="84" r="41" fill="url(#lamp-${uid})" stroke="#d4d4d8" stroke-width="2"/><circle cx="160" cy="84" r="14" fill="#fffbeb" fill-opacity="0.8"/><circle cx="160" cy="34" r="12" fill="#18181b" stroke="#f59e0b" stroke-width="2.5"/></g>`;
+            break;
+          case 'toolbox':
+            art = `<g><ellipse cx="160" cy="144" rx="96" ry="8" fill="#000" fill-opacity="0.3"/><rect x="78" y="64" width="164" height="72" rx="8" fill="#5e6f4c" stroke="#d5dfc8" stroke-width="2.2"/><rect x="74" y="54" width="172" height="20" rx="5" fill="#4f5f3f" stroke="#d5dfc8" stroke-width="2"/><rect x="148" y="70" width="24" height="30" rx="3" fill="#c7b88d" stroke="#2f3626" stroke-width="2"/><path d="M132 54V42H188V54" stroke="#d8d4c8" stroke-width="4" stroke-linecap="round" fill="none"/></g>`;
+            break;
+        }
+        return `<svg viewBox="0 0 320 170" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bg-${uid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient><linearGradient id="metal-${uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e5e7eb"/><stop offset="50%" stop-color="#9ca3af"/><stop offset="100%" stop-color="#6b7280"/></linearGradient><radialGradient id="lamp-${uid}" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#fef9c3"/><stop offset="55%" stop-color="#fde047" stop-opacity="0.65"/><stop offset="100%" stop-color="#ca8a04" stop-opacity="0.35"/></radialGradient></defs><rect width="320" height="170" fill="url(#bg-${uid})"/>${art}</svg>`;
+      }
+
+      /* ==================== DEFAULT SEED DATA ==================== */
+      function getDefaultSettings() {
+        return {
+          appNameAr: 'ميزو ملاك الاورال الروسي',
+          appNameEn: 'Mizo Russian Ural Owners',
+          appSubtitleAr: 'سوق الدراجات وقطع الغيار وإدارة المخزون',
+          appSubtitleEn: 'Motorcycles, Spare Parts & Live Inventory Marketplace',
+          supportWhatsapp: '01149482020',
+          usdRate: 50,
+          shippingFee: 150,
+          logoData: '',
+          models: [...DEFAULT_MODELS]
+        };
+      }
+
+      function getDefaultData() {
+        const now = Date.now();
+        return {
+          lang: 'ar',
+          currency: 'EGP',
+          activeMemberId: 'm1',
+          settings: getDefaultSettings(),
+          members: [
+            { id: 'm1', nameAr: 'ميزو — مؤسس الجروب', nameEn: 'Mizo — Group Founder', cityAr: 'القاهرة', cityEn: 'Cairo', phone: '01149482020', garage: 'Ural Gear Up 750 (2019)', verified: true },
+            { id: 'm2', nameAr: 'أحمد المنصوري', nameEn: 'Ahmed El-Mansoury', cityAr: 'الإسكندرية', cityEn: 'Alexandria', phone: '01223456789', garage: 'Ural M-72 (1956)', verified: true },
+            { id: 'm3', nameAr: 'كريم الجزار', nameEn: 'Karim El-Gazzar', cityAr: 'الجيزة', cityEn: 'Giza', phone: '01119876543', garage: 'Ural Tourist 650 (1998)', verified: true },
+            { id: 'm4', nameAr: 'محمود الدمنهوري', nameEn: 'Mahmoud El-Damanhoury', cityAr: 'المنصورة', cityEn: 'Mansoura', phone: '01554321098', garage: 'Ural Patrol 750 (2016)', verified: false }
+          ],
+          products: [
+            { id: 'p1', sku: 'URL-GU-2019', titleAr: 'دراجة أورال جير أب 750 سايد كار (2WD) 2019', titleEn: 'Ural Gear Up 750 Sidecar (2WD) 2019', category: 'motorcycles', model: 'Ural Gear Up 750', condition: 'used_excellent', price: 485000, stock: 1, lowStockAt: 1, cityAr: 'القاهرة', cityEn: 'Cairo', sellerId: 'm1', sellerName: 'ميزو — مؤسس الجروب', sellerPhone: '01149482020', descAr: 'حالة ممتازة جداً، دفع ثنائي 2WD للرمال والطرق الوعرة، لون زيتي مط، ماشية 42,000 كم، مع الصندوق المعدني والكفرة الاستبن والترخيص ساري.', descEn: 'Excellent condition, 2WD off-road ready, matte olive green, 42,000 km. Includes metal ammo box, spare wheel, and valid registration.', art: 'sidecar_bike', photo: '', active: true, createdAt: now - 7200000 },
+            { id: 'p2', sku: 'URL-M72-1956', titleAr: 'أورال M-72 كلاسيك مرمم بالكامل 1956', titleEn: 'Ural M-72 Classic Fully Restored 1956', category: 'motorcycles', model: 'Ural M-72 (Classic)', condition: 'refurbished', price: 340000, stock: 1, lowStockAt: 1, cityAr: 'الإسكندرية', cityEn: 'Alexandria', sellerId: 'm2', sellerName: 'أحمد المنصوري', sellerPhone: '01223456789', descAr: 'تحفة للمقتنين، موتور فلات هيد 750cc أعيد تجميعه بقطع روسية أصلية، دهان أسود بخطوط ذهبية كلاسيك.', descEn: 'Collector-grade vintage flathead 750cc boxer, restored with original Russian parts, black with gold pinstripes.', art: 'classic_bike', photo: '', active: true, createdAt: now - 18000000 },
+            { id: 'p3', sku: 'URL-TR-1998', titleAr: 'أورال توريست 650 موديل 1998 بالسايد كار', titleEn: 'Ural Tourist 650 (1998) with Sidecar', category: 'motorcycles', model: 'Ural Tourist 650', condition: 'used_good', price: 165000, stock: 1, lowStockAt: 1, cityAr: 'الجيزة', cityEn: 'Giza', sellerId: 'm3', sellerName: 'كريم الجزار', sellerPhone: '01119876543', descAr: 'موتور شغال وناعم، زجاج أمامي للسايد كار، إطارات جديدة، جاهزة للسفر.', descEn: 'Smooth running 650cc engine, sidecar windshield included, fresh tires, ready for touring.', art: 'sidecar_bike', photo: '', active: true, createdAt: now - 32400000 },
+            { id: 'p4', sku: 'ENG-PST-78', titleAr: 'طقم بساتم وشنابر روسي أصلي 78مم', titleEn: 'Genuine Russian Piston & Ring Set (78mm)', category: 'engine', model: 'Dnepr / Ural 650', condition: 'new', price: 3200, stock: 14, lowStockAt: 4, cityAr: 'القاهرة', cityEn: 'Cairo', sellerId: 'm1', sellerName: 'ميزو — مؤسس الجروب', sellerPhone: '01149482020', descAr: 'طقم كامل يشمل بستمين + شنابر + بنوز + تيلة. مناسب لأورال 650 و M-67 ودنيبر.', descEn: 'Complete kit: 2 pistons, rings, wrist pins, and circlips. Fits Ural 650, M-67, and Dnepr.', art: 'engine_pistons', photo: '', active: true, createdAt: now - 50400000 },
+            { id: 'p5', sku: 'ENG-K68-PR', titleAr: 'كاربراتير K-68 أصلي (زوج يمين وشمال)', titleEn: 'Original K-68 Carburetor Pair (L/R)', category: 'engine', model: 'All Models / كل الموديلات', condition: 'new', price: 4850, stock: 6, lowStockAt: 3, cityAr: 'القاهرة', cityEn: 'Cairo', sellerId: 'm1', sellerName: 'ميزو — مؤسس الجروب', sellerPhone: '01149482020', descAr: 'كاربراتيرات بيكار K-68 أصلية مضبوطة على الأورال 650/750 لثبات السانسيه.', descEn: 'Genuine Pekar K-68 carburetor pair tuned for smooth idle on Ural 650/750.', art: 'carburetor', photo: '', active: true, createdAt: now - 72000000 },
+            { id: 'p6', sku: 'DRV-GBX-4R', titleAr: 'فتيس أورال 4 سرعات + مارش خلفي', titleEn: 'Ural 4-Speed Gearbox w/ Reverse', category: 'drivetrain', model: 'Ural M-63 / M-67', condition: 'refurbished', price: 18500, stock: 2, lowStockAt: 3, cityAr: 'الجيزة', cityEn: 'Giza', sellerId: 'm3', sellerName: 'كريم الجزار', sellerPhone: '01119876543', descAr: 'مجدد بالكامل، رولمان بلي وأويل سيل جديد، مجرّب وجاهز للتركيب المباشر.', descEn: 'Fully rebuilt with new bearings and oil seals, bench-tested and ready to bolt on.', art: 'gearbox', photo: '', active: true, createdAt: now - 93600000 },
+            { id: 'p7', sku: 'DRV-FD-935', titleAr: 'كرونة دفرنس نهائي نسبة 9/35', titleEn: 'Final Drive Assembly (9/35 Ratio)', category: 'drivetrain', model: 'Ural Gear Up 750', condition: 'refurbished', price: 14200, stock: 3, lowStockAt: 3, cityAr: 'الإسكندرية', cityEn: 'Alexandria', sellerId: 'm2', sellerName: 'أحمد المنصوري', sellerPhone: '01223456789', descAr: 'تروس صلب روسي أصلية بنسبة 9/35 المناسبة للطرق السريعة مع السايد كار.', descEn: 'Russian hardened steel ring & pinion 9/35 ratio ideal for highway cruising.', art: 'final_drive', photo: '', active: true, createdAt: now - 115200000 },
+            { id: 'p8', sku: 'ELC-IGN-12V', titleAr: 'طقم إشعال إلكتروني روسي 12 فولت', titleEn: 'Russian 12V Electronic Ignition Kit', category: 'electrical', model: 'Dnepr / Ural 650', condition: 'new', price: 2950, stock: 9, lowStockAt: 3, cityAr: 'المنصورة', cityEn: 'Mansoura', sellerId: 'm4', sellerName: 'محمود الدمنهوري', sellerPhone: '01554321098', descAr: 'بديل نهائي للأبلاتين والكوندنسر، يعطي شرارة قوية ودوارة فورية.', descEn: 'Maintenance-free replacement for contact points with reliable cold starts.', art: 'ignition', photo: '', active: true, createdAt: now - 144000000 },
+            { id: 'p9', sku: 'ELC-ALT-150', titleAr: 'دينامو أورال 12 فولت 150 وات أصلي', titleEn: 'Ural 12V 150W Alternator Generator', category: 'electrical', model: 'Ural M-63 / M-67', condition: 'used_excellent', price: 6400, stock: 4, lowStockAt: 2, cityAr: 'القاهرة', cityEn: 'Cairo', sellerId: 'm1', sellerName: 'ميزو — مؤسس الجروب', sellerPhone: '01149482020', descAr: 'مفحوص بالكامل ويشحن بثبات، مع الكتاوت المدمج وترس الدوران.', descEn: 'Tested steady output, includes integrated regulator and drive gear.', art: 'alternator', photo: '', active: true, createdAt: now - 172800000 },
+            { id: 'p10', sku: 'BDY-EXH-CHR', titleAr: 'طقم شكمان كروم روسي (زوج يمين وشمال)', titleEn: 'Chrome Dual Exhaust Muffler Set (Pair)', category: 'body', model: 'All Models / كل الموديلات', condition: 'new', price: 7800, stock: 5, lowStockAt: 2, cityAr: 'الإسكندرية', cityEn: 'Alexandria', sellerId: 'm2', sellerName: 'أحمد المنصوري', sellerPhone: '01223456789', descAr: 'خامة صلب سميكة مطلي كروم عالي الجودة مع كاتم صوت أصلي.', descEn: 'Heavy-gauge steel with polished chrome finish delivering the classic boxer tone.', art: 'exhaust', photo: '', active: true, createdAt: now - 194400000 },
+            { id: 'p11', sku: 'BDY-SEAT-SC', titleAr: 'مقعد جلد كلاسيك مبطن للسايد كار', titleEn: 'Classic Quilted Sidecar Seat Cushion', category: 'body', model: 'All Models / كل الموديلات', condition: 'new', price: 3900, stock: 7, lowStockAt: 2, cityAr: 'الجيزة', cityEn: 'Giza', sellerId: 'm3', sellerName: 'كريم الجزار', sellerPhone: '01119876543', descAr: 'جلد مقاوم للماء والشمس بتفصيل يدوي مريح مع قاعدة خشب معالج.', descEn: 'Weather-resistant hand-stitched seat with reinforced marine backing board.', art: 'seat', photo: '', active: true, createdAt: now - 216000000 },
+            { id: 'p12', sku: 'TIR-400-19', titleAr: 'إطار روسي نقشة جبلية 4.00-19', titleEn: 'Heavy-Duty Off-Road Tire 4.00-19', category: 'tires', model: 'All Models / كل الموديلات', condition: 'new', price: 2650, stock: 11, lowStockAt: 3, cityAr: 'المنصورة', cityEn: 'Mansoura', sellerId: 'm4', sellerName: 'محمود الدمنهوري', sellerPhone: '01554321098', descAr: 'نقشة قوية للأسفلت والرمال، يتحمل وزن السايد كار، مناسب لجميع جنوط 19 بوصة.', descEn: 'Dual-sport tread built for sidecar loads, fits all 19-inch Ural spoked wheels.', art: 'tire', photo: '', active: true, createdAt: now - 244800000 },
+            { id: 'p13', sku: 'TIR-CBL-KIT', titleAr: 'طقم أسلاك فرامل وكلاتش ودبرياج أصلي', titleEn: 'Original Brake & Clutch Cable Kit (4 pcs)', category: 'tires', model: 'Dnepr / Ural 650', condition: 'new', price: 1150, stock: 0, lowStockAt: 3, cityAr: 'القاهرة', cityEn: 'Cairo', sellerId: 'm1', sellerName: 'ميزو — مؤسس الجروب', sellerPhone: '01149482020', descAr: 'طقم 4 كابلات كامل بغلاف معدني مقوى ضد الصدأ. نفذت الدفعة الحالية وجارٍ التزويد.', descEn: '4-piece braided steel cable set. Currently sold out — restock arriving soon.', art: 'cables', photo: '', active: true, createdAt: now - 270000000 },
+            { id: 'p14', sku: 'ACC-SHK-HD', titleAr: 'مساعدين خلفية أورال هيدروليك مقواة (زوج)', titleEn: 'Heavy-Duty Hydraulic Rear Shocks (Pair)', category: 'tires', model: 'Ural Gear Up 750', condition: 'new', price: 5200, stock: 8, lowStockAt: 2, cityAr: 'القاهرة', cityEn: 'Cairo', sellerId: 'm1', sellerName: 'ميزو — مؤسس الجروب', sellerPhone: '01149482020', descAr: 'تعديل مسبق للسوستة (5 درجات)، مثالية للأحمال العالية والطرق غير الممهدة.', descEn: '5-step preload adjustable shocks engineered for heavy sidecar cargo.', art: 'shocks', photo: '', active: true, createdAt: now - 288000000 },
+            { id: 'p15', sku: 'ELC-LMP-M72', titleAr: 'فانوس أمامي كلاسيك مع عداد سرعة مدمج', titleEn: 'Classic Headlamp Housing w/ Speedometer', category: 'electrical', model: 'Ural M-72 (Classic)', condition: 'new', price: 4100, stock: 2, lowStockAt: 3, cityAr: 'الإسكندرية', cityEn: 'Alexandria', sellerId: 'm2', sellerName: 'أحمد المنصوري', sellerPhone: '01223456789', descAr: 'تصميم روسي أصيل مع عداد سرعة كم/س ولمبات 12 فولت ومفتاح إضاءة علوي.', descEn: 'Vintage Soviet bucket design with integrated km/h speedometer and 12V optics.', art: 'headlamp', photo: '', active: true, createdAt: now - 309600000 },
+            { id: 'p16', sku: 'ACC-BOX-OD', titleAr: 'صندوق عدة جانبي معدن للأورال (أخضر زيتي)', titleEn: 'Metal Sidecar Ammo/Tool Box (Olive Drab)', category: 'accessories', model: 'All Models / كل الموديلات', condition: 'new', price: 1950, stock: 10, lowStockAt: 3, cityAr: 'المنصورة', cityEn: 'Mansoura', sellerId: 'm4', sellerName: 'محمود الدمنهوري', sellerPhone: '01554321098', descAr: 'جوان كاوتش مانع للماء والغبار مع قفل معدني قوي للتثبيت على جانب السايد كار.', descEn: 'Water-sealed rubber gasket with heavy latch for mounting on any Ural sidecar.', art: 'toolbox', photo: '', active: true, createdAt: now - 345600000 }
+          ],
+          cart: [],
+          orders: [
+            { id: 'ORD-1001', date: now - 64800000, buyerName: 'خالد عبد الرحمن', buyerPhone: '01099887766', buyerCity: 'طنطا', deliveryMethod: 'egyptShip', paymentMethod: 'instapay', shippingFee: 150, total: 6550, items: [{ productId: 'p4', titleAr: 'طقم بساتم وشنابر روسي أصلي 78مم', titleEn: 'Genuine Russian Piston & Ring Set (78mm)', qty: 2, price: 3200 }] }
+          ],
+          offers: [
+            { id: 'OFR-201', date: now - 25200000, productId: 'p6', productTitleAr: 'فتيس أورال 4 سرعات + مارش خلفي', productTitleEn: 'Ural 4-Speed Gearbox w/ Reverse', sellerId: 'm3', buyerName: 'أحمد المنصوري', buyerPhone: '01223456789', type: 'trade', amount: 14000, qty: 1, note: 'عرض بدل بدينامو 12V أصلي جديد + فرق سعر 14,000 ج.م', status: 'pending' }
+          ],
+          stockLogs: [
+            { id: 'log1', date: now - 64800000, productId: 'p4', productTitleAr: 'طقم بساتم وشنابر روسي أصلي 78مم', productTitleEn: 'Genuine Russian Piston & Ring Set (78mm)', type: 'sale', delta: -2, newStock: 14, note: 'ORD-1001' },
+            { id: 'log2', date: now - 108000000, productId: 'p13', productTitleAr: 'طقم أسلاك فرامل وكلاتش ودبرياج أصلي', productTitleEn: 'Original Brake & Clutch Cable Kit (4 pcs)', type: 'sale', delta: -3, newStock: 0, note: 'Last batch sold' },
+            { id: 'log3', date: now - 158400000, productId: 'p16', productTitleAr: 'صندوق عدة جانبي معدن للأورال (أخضر زيتي)', productTitleEn: 'Metal Sidecar Ammo/Tool Box (Olive Drab)', type: 'restock', delta: 5, newStock: 10, note: 'New shipment' }
+          ]
+        };
+      }
+
+      /* ==================== STATE & PERSISTENCE ==================== */
+      let state = loadLocalState();
+      let ui = {
+        tab: 'market', search: '', category: 'all', condition: 'all', stockFilter: 'all',
+        model: 'all', sort: 'newest', showFilters: false, invSearch: '', invFilter: 'all',
+        editingProductId: null, draftPhoto: '', draftArt: 'engine_pistons', draftLogo: ''
+      };
+
+      function loadLocalState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('mizo_ural_owners_v1');
+          if (raw) {
+            const p = JSON.parse(raw);
+            if (p && Array.isArray(p.products) && Array.isArray(p.members)) {
+              p.settings = Object.assign(getDefaultSettings(), p.settings || {});
+              if (!Array.isArray(p.settings.models) || p.settings.models.length === 0) p.settings.models = [...DEFAULT_MODELS];
+              if (p.settings.supportWhatsapp === '01001234567') p.settings.supportWhatsapp = '01149482020';
+              p.members.forEach(m => { if (m.phone === '01001234567') m.phone = '01149482020'; });
+              p.products.forEach(pr => { if (pr.sellerPhone === '01001234567') pr.sellerPhone = '01149482020'; });
+              return p;
+            }
+          }
+        } catch (e) { /* fallback */ }
+        return getDefaultData();
+      }
+
+      function saveLocalState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+        catch (e) { showToast(state.lang === 'ar' ? 'تعذر حفظ التغييرات محلياً' : 'Local storage quota reached', 'error'); }
+      }
+
+      async function apiRequest(url, options) {
+        const res = await fetch(url, Object.assign({ headers: { 'Content-Type': 'application/json' } }, options || {}));
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
+        return data;
+      }
+
+      async function tryConnectBackend() {
+        if (!location.protocol.startsWith('http')) return;
+        try {
+          const health = await apiRequest('/api/health');
+          if (health && health.ok) {
+            const boot = await apiRequest('/api/bootstrap');
+            apiMode = true;
+            state.settings = Object.assign(getDefaultSettings(), boot.settings || {});
+            state.members = boot.members || state.members;
+            state.products = boot.products || [];
+            state.orders = boot.orders || [];
+            state.offers = boot.offers || [];
+            state.stockLogs = boot.stockLogs || [];
+            if (!state.members.some(m => m.id === state.activeMemberId) && state.members[0]) {
+              state.activeMemberId = state.members[0].id;
+            }
+            clampCartToStock();
+            renderAll();
+          }
+        } catch (e) {
+          apiMode = false;
+        }
+      }
+
+      /* ==================== HELPERS ==================== */
+      function t(path) {
+        const dict = I18N[state.lang] || I18N.ar;
+        let val = dict;
+        for (const p of path.split('.')) val = val && val[p];
+        return val !== undefined ? val : path;
+      }
+
+      function appName() {
+        const s = state.settings || getDefaultSettings();
+        return state.lang === 'en' ? (s.appNameEn || s.appNameAr) : (s.appNameAr || s.appNameEn);
+      }
+      function appSub() {
+        const s = state.settings || getDefaultSettings();
+        return state.lang === 'en' ? (s.appSubtitleEn || s.appSubtitleAr) : (s.appSubtitleAr || s.appSubtitleEn);
+      }
+      function getModelsList() {
+        const list = (state.settings && Array.isArray(state.settings.models) && state.settings.models.length) ? state.settings.models : DEFAULT_MODELS;
+        return list;
+      }
+      function getUsdRate() { return Math.max(1, Number((state.settings && state.settings.usdRate) || 50)); }
+      function getShippingFee() { return Math.max(0, Number((state.settings && state.settings.shippingFee) ?? 150)); }
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      }
+
+      function waPhone(raw) {
+        let digits = String(raw || '').replace(/[^\d]/g, '');
+        if (!digits) return '';
+        if (digits.startsWith('00')) digits = digits.slice(2);
+        else if (digits.startsWith('01') && digits.length === 11) digits = '2' + digits;
+        else if (digits.startsWith('0') && digits.length === 10) digits = '20' + digits.slice(1);
+        return digits;
+      }
+
+      function waLink(phone, message) {
+        const p = waPhone(phone);
+        if (!p) return '#';
+        return 'https://wa.me/' + p + '?text=' + encodeURIComponent(message || '');
+      }
+
+      function downloadCSV(filename, headers, rows) {
+        const escapeCell = v => {
+          const s = String(v == null ? '' : v).replace(/\r?\n/g, ' ');
+          return '"' + s.replace(/"/g, '""') + '"';
+        };
+        const lines = [headers.map(escapeCell).join(',')];
+        rows.forEach(r => lines.push(r.map(escapeCell).join(',')));
+        const csvContent = '\uFEFF' + lines.join('\r\n'); // UTF-8 BOM for Arabic Excel compatibility
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast(t('toasts.exportedCsv'), 'success');
+      }
+
+      function prodTitle(p) { return state.lang === 'en' ? (p.titleEn || p.titleAr) : (p.titleAr || p.titleEn); }
+      function prodDesc(p) { return state.lang === 'en' ? (p.descEn || p.descAr || '') : (p.descAr || p.descEn || ''); }
+      function prodCity(p) { return state.lang === 'en' ? (p.cityEn || p.cityAr || '') : (p.cityAr || p.cityEn || ''); }
+      function memberName(m) { return !m ? '' : (state.lang === 'en' ? (m.nameEn || m.nameAr) : (m.nameAr || m.nameEn)); }
+      function memberCity(m) { return !m ? '' : (state.lang === 'en' ? (m.cityEn || m.cityAr) : (m.cityAr || m.cityEn)); }
+      function getActiveMember() { return state.members.find(m => m.id === state.activeMemberId) || state.members[0]; }
+
+      function formatPrice(egp) {
+        const num = Number(egp) || 0;
+        if (state.currency === 'USD') return '$' + Math.round(num / getUsdRate()).toLocaleString('en-US');
+        return Math.round(num).toLocaleString('en-US') + ' ' + t('currencyCode');
+      }
+
+      function formatDate(ts) {
+        try {
+          return new Intl.DateTimeFormat(state.lang === 'ar' ? 'ar-EG' : 'en-US', {
+            month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+          }).format(new Date(ts));
+        } catch (e) { return new Date(ts).toLocaleDateString(); }
+      }
+
+      function stockStatus(p) {
+        const threshold = Number(p.lowStockAt) || 3;
+        if (p.stock <= 0) return 'out';
+        if (p.stock <= threshold) return 'low';
+        return 'in';
+      }
+
+      function stockBadgeHTML(p) {
+        const st = stockStatus(p);
+        const unit = p.stock === 1 ? t('unitLabel') : t('unitsLabel');
+        if (st === 'out') return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold border border-[var(--error)]/40 bg-[var(--error)]/15 text-[var(--error)] whitespace-nowrap">${esc(t('stockBadge.out'))}</span>`;
+        if (st === 'low') return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold border border-[var(--warning)]/40 bg-[var(--warning)]/15 text-[var(--warning)] whitespace-nowrap tabular-nums">${esc(t('stockBadge.low'))}: ${p.stock} ${esc(unit)}</span>`;
+        return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold border border-[var(--success)]/40 bg-[var(--success)]/15 text-[var(--success)] whitespace-nowrap tabular-nums">${esc(t('stockBadge.in'))}: ${p.stock} ${esc(unit)}</span>`;
+      }
+
+      function productVisualHTML(p, idSuffix) {
+        if (p.photo) return `<img src="${esc(p.photo)}" alt="${esc(prodTitle(p))}" class="w-full h-full object-cover" />`;
+        return renderArtSVG(p.art || 'engine_pistons', (p.id || 'x') + (idSuffix || ''));
+      }
+
+      function logoHTML() {
+        if (state.settings && state.settings.logoData) {
+          return `<img src="${esc(state.settings.logoData)}" alt="${esc(appName())}" class="w-full h-full object-cover" />`;
+        }
+        return DEFAULT_EMBLEM_SVG;
+      }
+
+      function logStockMovement(p, type, delta, note) {
+        state.stockLogs.unshift({
+          id: 'log-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+          date: Date.now(), productId: p.id, productTitleAr: p.titleAr, productTitleEn: p.titleEn,
+          type, delta, newStock: p.stock, note: note || ''
+        });
+        if (state.stockLogs.length > 80) state.stockLogs.length = 80;
+      }
+
+      let toastTimer = null;
+      function showToast(msg, kind) {
+        const el = document.getElementById('toast');
+        const dotColor = kind === 'error' ? 'var(--error)' : kind === 'warning' ? 'var(--warning)' : 'var(--success)';
+        el.innerHTML = `<span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${dotColor}"></span><span>${esc(msg)}</span>`;
+        el.classList.remove('hidden'); el.classList.add('flex');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { el.classList.add('hidden'); el.classList.remove('flex'); }, 3200);
+      }
+
+      function clampCartToStock() {
+        state.cart = state.cart.map(item => {
+          const p = state.products.find(x => x.id === item.productId);
+          if (!p || !p.active || p.stock <= 0) return null;
+          return { productId: item.productId, qty: Math.min(item.qty, p.stock) };
+        }).filter(Boolean);
+      }
+
+      function getCartCount() { return state.cart.reduce((s, i) => s + i.qty, 0); }
+
+      function resizeImageFile(file, maxW, quality, cb) {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = img.width > maxW ? maxW / img.width : 1;
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            cb(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      /* ==================== CHROME & NAVIGATION ==================== */
+      function applyDirection() {
+        document.documentElement.lang = state.lang;
+        document.documentElement.dir = state.lang === 'ar' ? 'rtl' : 'ltr';
+        document.title = appName();
+        document.getElementById('appTitle').textContent = appName();
+        document.getElementById('appSubtitle').textContent = appSub();
+        document.getElementById('brandLogoBox').innerHTML = logoHTML();
+        document.getElementById('globalSearch').placeholder = t('searchPlaceholder');
+        document.getElementById('sellBtnLabel').textContent = t('sellBtn');
+        document.getElementById('currencyToggle').textContent = state.currency === 'USD' ? '$ USD' : t('currencyLabel');
+        document.getElementById('langToggle').textContent = t('langToggle');
+        document.getElementById('cartCountBadge').textContent = String(getCartCount());
+        const mb = document.getElementById('modeBadge');
+        mb.textContent = apiMode ? t('modeLive') : t('modeLocal');
+        mb.style.color = apiMode ? 'var(--success)' : 'var(--muted-foreground)';
+        const waBtn = document.getElementById('headerWaBtn');
+        waBtn.href = waLink((state.settings && state.settings.supportWhatsapp) || '01149482020',
+          state.lang === 'ar' ? `مرحباً، أستفسر عبر تطبيق ${appName()}` : `Hello, reaching out via ${appName()}`);
+      }
+
+      function renderNav() {
+        const lowCount = state.products.filter(p => p.active && p.stock <= (p.lowStockAt || 3)).length;
+        const pendingOffers = state.offers.filter(o => o.status === 'pending').length;
+        const tabs = [
+          { id: 'market', label: t('nav.market') },
+          { id: 'inventory', label: t('nav.inventory'), badge: lowCount, badgeColor: 'var(--warning)' },
+          { id: 'myListings', label: t('nav.myListings'), badge: state.products.filter(p => p.sellerId === state.activeMemberId).length, badgeColor: 'var(--muted-foreground)' },
+          { id: 'orders', label: t('nav.orders'), badge: pendingOffers, badgeColor: 'var(--primary)' },
+          { id: 'members', label: t('nav.members') },
+          { id: 'settings', label: t('nav.settings') }
+        ];
+        const nav = document.getElementById('mainNav');
+        nav.innerHTML = tabs.map(tab => {
+          const active = ui.tab === tab.id;
+          return `<button type="button" data-tab="${tab.id}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg whitespace-nowrap font-semibold transition ${
+            active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] shadow-sm' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--background)]'
+          }"><span>${esc(tab.label)}</span>${tab.badge ? `<span class="px-1.5 py-0.5 rounded-full text-xs leading-none tabular-nums ${active ? 'bg-black/20 text-inherit' : 'bg-[var(--background)] border border-[var(--border)]'}" style="${active ? '' : `color:${tab.badgeColor}`}">${tab.badge}</span>` : ''}</button>`;
+        }).join('');
+        nav.querySelectorAll('[data-tab]').forEach(btn => {
+          btn.addEventListener('click', () => { ui.tab = btn.getAttribute('data-tab'); renderAll(); });
+        });
+      }
+
+      /* ==================== MARKETPLACE VIEW ==================== */
+      function getFilteredProducts() {
+        const q = ui.search.trim().toLowerCase();
+        let list = state.products.filter(p => p.active);
+        if (ui.category !== 'all') list = list.filter(p => p.category === ui.category);
+        if (ui.condition !== 'all') list = list.filter(p => p.condition === ui.condition);
+        if (ui.model !== 'all') list = list.filter(p => p.model === ui.model || p.model === 'All Models / كل الموديلات');
+        if (ui.stockFilter === 'in') list = list.filter(p => p.stock > 0);
+        if (ui.stockFilter === 'low') list = list.filter(p => stockStatus(p) === 'low');
+        if (ui.stockFilter === 'out') list = list.filter(p => p.stock <= 0);
+        if (q) {
+          list = list.filter(p =>
+            [p.titleAr, p.titleEn, p.descAr, p.descEn, p.sku, p.model, p.sellerName, p.cityAr, p.cityEn]
+              .some(v => String(v || '').toLowerCase().includes(q))
+          );
+        }
+        if (ui.sort === 'price_asc') list.sort((a, b) => a.price - b.price);
+        else if (ui.sort === 'price_desc') list.sort((a, b) => b.price - a.price);
+        else if (ui.sort === 'stock_asc') list.sort((a, b) => a.stock - b.stock);
+        else list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        return list;
+      }
+
+      function renderMarketView(container) {
+        const activeProducts = state.products.filter(p => p.active);
+        const totalUnits = activeProducts.reduce((s, p) => s + Number(p.stock || 0), 0);
+        const lowAlerts = activeProducts.filter(p => p.stock <= (p.lowStockAt || 3)).length;
+        const filtered = getFilteredProducts();
+        const categories = ['all', 'motorcycles', 'engine', 'drivetrain', 'electrical', 'body', 'tires', 'accessories'];
+        const models = getModelsList().slice(1);
+        const groupWa = waLink((state.settings && state.settings.supportWhatsapp) || '01149482020',
+          state.lang === 'ar' ? `مرحباً، أستفسر عن ${appName()}` : `Hello, inquiring about ${appName()}`);
+
+        container.innerHTML = `
+          <section class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-6 mb-5 shadow-sm overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+              <div class="lg:col-span-7 space-y-3 min-w-0">
+                <h1 class="text-xl sm:text-3xl font-extrabold tracking-tight leading-snug">${esc(appName())}</h1>
+                <p class="text-sm sm:text-base text-[var(--muted-foreground)] max-w-2xl leading-relaxed">${esc(t('heroDesc'))}</p>
+                <div class="flex flex-wrap gap-2 pt-1">
+                  <button type="button" id="heroAddBtn" class="px-4 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold hover:opacity-90 transition shadow-sm">+ ${esc(t('heroAddBtn'))}</button>
+                  <button type="button" id="heroStockBtn" class="px-4 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm font-semibold hover:border-[var(--primary)] transition">${esc(t('heroStockBtn'))}</button>
+                  <a href="${esc(groupWa)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl wa-btn text-sm font-semibold transition shadow-sm">${WA_ICON}<span>${esc(t('heroWaBtn'))}</span></a>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-3 border-t border-[var(--card-border)]">
+                  <div><div class="text-lg sm:text-xl font-bold tabular-nums">${activeProducts.length}</div><div class="text-xs text-[var(--muted-foreground)]">${esc(t('statProducts'))}</div></div>
+                  <div><div class="text-lg sm:text-xl font-bold tabular-nums text-[var(--success)]">${totalUnits}</div><div class="text-xs text-[var(--muted-foreground)]">${esc(t('statUnits'))}</div></div>
+                  <div><div class="text-lg sm:text-xl font-bold tabular-nums text-[var(--warning)]">${lowAlerts}</div><div class="text-xs text-[var(--muted-foreground)]">${esc(t('statLowStock'))}</div></div>
+                  <div><div class="text-lg sm:text-xl font-bold tabular-nums">${state.orders.length}</div><div class="text-xs text-[var(--muted-foreground)]">${esc(t('statSales'))}</div></div>
+                </div>
+              </div>
+              <div class="hidden lg:block lg:col-span-5">
+                <div class="rounded-xl overflow-hidden border border-[var(--border)] shadow-md aspect-[16/9]">${renderArtSVG('sidecar_bike', 'hero')}</div>
+              </div>
+            </div>
+          </section>
+
+          <div class="flex md:hidden items-center gap-2 mb-3">
+            <input id="mobileSearch" type="search" value="${esc(ui.search)}" placeholder="${esc(t('searchPlaceholder'))}" class="flex-1 px-3 py-2 text-sm rounded-lg border border-[var(--border)] bg-[var(--card)]" />
+            <button id="toggleFiltersBtn" type="button" class="px-3 py-2 text-xs font-semibold rounded-lg border border-[var(--border)] bg-[var(--card)] whitespace-nowrap">${esc(t('filtersToggle'))}</button>
+          </div>
+
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-2 mb-3">
+            ${categories.map(cat => `<button type="button" data-cat="${cat}" class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap border transition ${
+              ui.category === cat ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]'
+            }">${esc(t('categories.' + cat))}</button>`).join('')}
+          </div>
+
+          <div class="${ui.showFilters ? 'grid' : 'hidden'} md:grid grid-cols-2 lg:grid-cols-5 gap-2.5 mb-5 p-3 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+            <select id="filterCondition" class="px-3 py-2 text-xs rounded-lg border border-[var(--border)]">
+              <option value="all">${esc(t('allConditions'))}</option>
+              ${['new', 'used_excellent', 'used_good', 'refurbished'].map(c => `<option value="${c}" ${ui.condition === c ? 'selected' : ''}>${esc(t('conditions.' + c))}</option>`).join('')}
+            </select>
+            <select id="filterStock" class="px-3 py-2 text-xs rounded-lg border border-[var(--border)]">
+              <option value="all" ${ui.stockFilter === 'all' ? 'selected' : ''}>${esc(t('allStock'))}</option>
+              <option value="in" ${ui.stockFilter === 'in' ? 'selected' : ''}>${esc(t('inStockOnly'))}</option>
+              <option value="low" ${ui.stockFilter === 'low' ? 'selected' : ''}>${esc(t('lowStockOnly'))}</option>
+              <option value="out" ${ui.stockFilter === 'out' ? 'selected' : ''}>${esc(t('outOfStockOnly'))}</option>
+            </select>
+            <select id="filterModel" class="px-3 py-2 text-xs rounded-lg border border-[var(--border)]">
+              <option value="all">${esc(t('allModels'))}</option>
+              ${models.map(m => `<option value="${esc(m)}" ${ui.model === m ? 'selected' : ''}>${esc(m)}</option>`).join('')}
+            </select>
+            <select id="filterSort" class="px-3 py-2 text-xs rounded-lg border border-[var(--border)]">
+              <option value="newest" ${ui.sort === 'newest' ? 'selected' : ''}>${esc(t('sortNewest'))}</option>
+              <option value="price_asc" ${ui.sort === 'price_asc' ? 'selected' : ''}>${esc(t('sortPriceLow'))}</option>
+              <option value="price_desc" ${ui.sort === 'price_desc' ? 'selected' : ''}>${esc(t('sortPriceHigh'))}</option>
+              <option value="stock_asc" ${ui.sort === 'stock_asc' ? 'selected' : ''}>${esc(t('sortStockLow'))}</option>
+            </select>
+            <button id="resetFiltersBtn" type="button" class="col-span-2 lg:col-span-1 px-3 py-2 text-xs font-semibold rounded-lg border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition">${esc(t('resetFilters'))}</button>
+          </div>
+
+          ${filtered.length === 0 ? `
+            <div class="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--card)] p-10 text-center space-y-2">
+              <div class="text-base font-bold">${esc(t('noResults'))}</div>
+              <p class="text-sm text-[var(--muted-foreground)]">${esc(t('noResultsDesc'))}</p>
+            </div>
+          ` : `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+              ${filtered.map(p => {
+                const isOut = p.stock <= 0;
+                const waMsg = state.lang === 'ar'
+                  ? `مرحباً ${p.sellerName}، أستفسر عن: ${p.titleAr} (${p.sku}) - السعر: ${formatPrice(p.price)} عبر تطبيق ${appName()}`
+                  : `Hello ${p.sellerName}, inquiring about: ${p.titleEn || p.titleAr} (${p.sku}) - Price: ${formatPrice(p.price)} via ${appName()}`;
+                return `
+                  <article class="card-lift rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-hidden flex flex-col">
+                    <button type="button" data-view-id="${p.id}" class="relative aspect-[16/10] w-full overflow-hidden bg-[var(--background)] block text-start">
+                      ${productVisualHTML(p, '-card')}
+                      <div class="absolute top-2 start-2">${stockBadgeHTML(p)}</div>
+                      <span class="absolute bottom-2 end-2 px-2 py-0.5 rounded-md text-xs font-medium bg-black/65 text-white">${esc(t('conditions.' + p.condition))}</span>
+                    </button>
+                    <div class="p-3.5 flex flex-col flex-1 gap-2 min-w-0">
+                      <div class="flex items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+                        <span class="truncate">${esc(t('categories.' + p.category))}</span>
+                        <span class="font-mono shrink-0">${esc(p.sku || '')}</span>
+                      </div>
+                      <button type="button" data-view-id="${p.id}" class="text-start font-bold text-sm leading-snug line-clamp-2 hover:text-[var(--primary)] transition">${esc(prodTitle(p))}</button>
+                      <div class="text-xs text-[var(--muted-foreground)] truncate">${esc(p.sellerName)} • ${esc(prodCity(p))}</div>
+                      <div class="mt-auto pt-2.5 border-t border-[var(--card-border)] flex items-center justify-between gap-2">
+                        <div class="font-extrabold text-base tabular-nums">${esc(formatPrice(p.price))}</div>
+                        <a href="${esc(waLink(p.sellerPhone, waMsg))}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg wa-btn text-xs font-semibold transition" title="${esc(t('whatsappSeller'))}">${WA_ICON}</a>
+                      </div>
+                      <div class="flex items-center gap-2 pt-0.5">
+                        <button type="button" data-add-cart="${p.id}" ${isOut ? 'disabled' : ''} class="flex-1 px-3 py-2 rounded-lg text-xs font-semibold transition ${
+                          isOut ? 'bg-[var(--background)] text-[var(--muted-foreground)] border border-[var(--border)] cursor-not-allowed opacity-70' : 'bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90'
+                        }">${esc(isOut ? t('stockBadge.out') : t('addToCart'))}</button>
+                        <button type="button" data-offer-id="${p.id}" class="px-2.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)] transition whitespace-nowrap">${esc(t('makeOffer'))}</button>
+                      </div>
+                    </div>
+                  </article>`;
+              }).join('')}
+            </div>
+          `}
+        `;
+
+        document.getElementById('heroAddBtn').addEventListener('click', () => openSellModal(null));
+        document.getElementById('heroStockBtn').addEventListener('click', () => { ui.tab = 'inventory'; renderAll(); });
+        const ms = document.getElementById('mobileSearch');
+        if (ms) ms.addEventListener('input', e => {
+          ui.search = e.target.value;
+          document.getElementById('globalSearch').value = ui.search;
+          renderMarketView(container);
+          const refreshed = document.getElementById('mobileSearch');
+          if (refreshed) { refreshed.focus(); refreshed.setSelectionRange(ui.search.length, ui.search.length); }
+        });
+        const tf = document.getElementById('toggleFiltersBtn');
+        if (tf) tf.addEventListener('click', () => { ui.showFilters = !ui.showFilters; renderMarketView(container); });
+        container.querySelectorAll('[data-cat]').forEach(btn => btn.addEventListener('click', () => { ui.category = btn.getAttribute('data-cat'); renderMarketView(container); }));
+        document.getElementById('filterCondition').addEventListener('change', e => { ui.condition = e.target.value; renderMarketView(container); });
+        document.getElementById('filterStock').addEventListener('change', e => { ui.stockFilter = e.target.value; renderMarketView(container); });
+        document.getElementById('filterModel').addEventListener('change', e => { ui.model = e.target.value; renderMarketView(container); });
+        document.getElementById('filterSort').addEventListener('change', e => { ui.sort = e.target.value; renderMarketView(container); });
+        document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+          ui.category = 'all'; ui.condition = 'all'; ui.stockFilter = 'all'; ui.model = 'all'; ui.sort = 'newest'; ui.search = '';
+          document.getElementById('globalSearch').value = '';
+          renderMarketView(container);
+        });
+        bindProductActionButtons(container);
+      }
+
+      /* ==================== INVENTORY VIEW ==================== */
+      function exportInventoryCsv() {
+        const headers = ['SKU', 'Title AR', 'Title EN', 'Category', 'Model', 'Condition', 'Price (EGP)', 'Stock', 'Low Threshold', 'Status', 'Stock Value (EGP)', 'Seller', 'Phone', 'City'];
+        const rows = state.products.map(p => [
+          p.sku, p.titleAr, p.titleEn, t('categories.' + p.category), p.model,
+          t('conditions.' + p.condition), p.price, p.stock, p.lowStockAt || 3,
+          t('stockBadge.' + stockStatus(p)), (Number(p.price) || 0) * (Number(p.stock) || 0),
+          p.sellerName, p.sellerPhone, prodCity(p)
+        ]);
+        downloadCSV('mizo_ural_inventory_' + new Date().toISOString().slice(0, 10) + '.csv', headers, rows);
+      }
+
+      function exportLogsCsv() {
+        const headers = ['Date', 'Product AR', 'Product EN', 'Movement Type', 'Delta', 'New Stock', 'Note'];
+        const rows = state.stockLogs.map(l => [
+          new Date(l.date).toISOString(), l.productTitleAr, l.productTitleEn,
+          t('inventory.logTypes.' + l.type), l.delta, l.newStock, l.note || ''
+        ]);
+        downloadCSV('mizo_ural_stock_log_' + new Date().toISOString().slice(0, 10) + '.csv', headers, rows);
+      }
+
+      function renderInventoryView(container) {
+        const totalUnits = state.products.reduce((s, p) => s + Number(p.stock || 0), 0);
+        const totalValue = state.products.reduce((s, p) => s + Number(p.stock || 0) * Number(p.price || 0), 0);
+        const lowCount = state.products.filter(p => stockStatus(p) === 'low').length;
+        const outCount = state.products.filter(p => stockStatus(p) === 'out').length;
+        const q = ui.invSearch.trim().toLowerCase();
+        let rows = [...state.products];
+        if (ui.invFilter === 'low') rows = rows.filter(p => stockStatus(p) === 'low');
+        if (ui.invFilter === 'out') rows = rows.filter(p => stockStatus(p) === 'out');
+        if (ui.invFilter === 'in') rows = rows.filter(p => stockStatus(p) === 'in');
+        if (q) rows = rows.filter(p => [p.titleAr, p.titleEn, p.sku, p.sellerName].some(v => String(v || '').toLowerCase().includes(q)));
+
+        container.innerHTML = `
+          <div class="space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h1 class="text-xl sm:text-2xl font-extrabold">${esc(t('inventory.title'))}</h1>
+                <p class="text-sm text-[var(--muted-foreground)]">${esc(t('inventory.desc'))}</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button id="exportInvBtn" type="button" class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-semibold hover:border-[var(--success)] hover:text-[var(--success)] transition">${esc(t('inventory.exportCsv'))}</button>
+                <button id="invAddBtn" type="button" class="px-3.5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-semibold hover:opacity-90">+ ${esc(t('sellBtn'))}</button>
+                <button id="resetDemoBtn" type="button" class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-semibold hover:border-[var(--error)] hover:text-[var(--error)] transition">${esc(t('inventory.resetDemo'))}</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4"><div class="text-xs text-[var(--muted-foreground)]">${esc(t('statUnits'))}</div><div class="text-2xl font-extrabold tabular-nums mt-1">${totalUnits}</div></div>
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4"><div class="text-xs text-[var(--muted-foreground)]">${esc(t('statValue'))}</div><div class="text-xl sm:text-2xl font-extrabold tabular-nums mt-1 text-[var(--success)]">${esc(formatPrice(totalValue))}</div></div>
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4"><div class="text-xs text-[var(--muted-foreground)]">${esc(t('lowStockOnly'))}</div><div class="text-2xl font-extrabold tabular-nums mt-1 text-[var(--warning)]">${lowCount}</div></div>
+              <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4"><div class="text-xs text-[var(--muted-foreground)]">${esc(t('outOfStockOnly'))}</div><div class="text-2xl font-extrabold tabular-nums mt-1 text-[var(--error)]">${outCount}</div></div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <input id="invSearchInput" type="search" value="${esc(ui.invSearch)}" placeholder="${esc(t('inventory.searchPlaceholder'))}" class="flex-1 px-3 py-2 text-sm rounded-lg border border-[var(--border)] bg-[var(--card)]" />
+              <select id="invFilterSelect" class="px-3 py-2 text-sm rounded-lg border border-[var(--border)] bg-[var(--card)]">
+                <option value="all" ${ui.invFilter === 'all' ? 'selected' : ''}>${esc(t('allStock'))}</option>
+                <option value="in" ${ui.invFilter === 'in' ? 'selected' : ''}>${esc(t('inStockOnly'))}</option>
+                <option value="low" ${ui.invFilter === 'low' ? 'selected' : ''}>${esc(t('lowStockOnly'))}</option>
+                <option value="out" ${ui.invFilter === 'out' ? 'selected' : ''}>${esc(t('outOfStockOnly'))}</option>
+              </select>
+            </div>
+
+            <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-hidden">
+              <div class="hidden md:block overflow-x-auto">
+                <table class="w-full text-sm text-start">
+                  <thead class="border-b border-[var(--card-border)] bg-[var(--background)]/60 text-xs text-[var(--muted-foreground)]">
+                    <tr>
+                      <th class="py-3 px-4 text-start font-semibold">${esc(t('inventory.colProduct'))}</th>
+                      <th class="py-3 px-3 text-start font-semibold">${esc(t('inventory.colCategory'))}</th>
+                      <th class="py-3 px-3 text-start font-semibold">${esc(t('inventory.colPrice'))}</th>
+                      <th class="py-3 px-3 text-start font-semibold">${esc(t('inventory.colStock'))}</th>
+                      <th class="py-3 px-3 text-start font-semibold">${esc(t('inventory.colStatus'))}</th>
+                      <th class="py-3 px-4 text-end font-semibold">${esc(t('inventory.colActions'))}</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[var(--card-border)]">
+                    ${rows.map(p => `
+                      <tr class="hover:bg-[var(--background)]/40 transition">
+                        <td class="py-3 px-4 min-w-[220px]">
+                          <div class="flex items-center gap-3">
+                            <div class="w-12 h-9 rounded-lg overflow-hidden shrink-0 border border-[var(--border)]">${productVisualHTML(p, '-inv')}</div>
+                            <div class="min-w-0"><div class="font-semibold truncate max-w-[250px]">${esc(prodTitle(p))}</div><div class="text-xs text-[var(--muted-foreground)] font-mono">${esc(p.sku || '-')} • ${esc(p.sellerName)}</div></div>
+                          </div>
+                        </td>
+                        <td class="py-3 px-3 text-xs text-[var(--muted-foreground)] whitespace-nowrap">${esc(t('categories.' + p.category))}</td>
+                        <td class="py-3 px-3 font-semibold tabular-nums whitespace-nowrap">${esc(formatPrice(p.price))}</td>
+                        <td class="py-3 px-3 whitespace-nowrap">
+                          <div class="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--background)] p-1">
+                            <button type="button" data-stock-dec="${p.id}" class="w-6 h-6 rounded font-bold hover:bg-[var(--card)]">−</button>
+                            <span class="min-w-[28px] text-center font-bold tabular-nums">${p.stock}</span>
+                            <button type="button" data-stock-inc="${p.id}" class="w-6 h-6 rounded font-bold hover:bg-[var(--card)]">+</button>
+                            <button type="button" data-stock-plus5="${p.id}" class="px-1.5 h-6 rounded text-xs font-semibold text-[var(--success)] hover:bg-[var(--card)]">+5</button>
+                          </div>
+                        </td>
+                        <td class="py-3 px-3"><div class="flex flex-wrap items-center gap-1">${stockBadgeHTML(p)}${!p.active ? `<span class="px-2 py-0.5 rounded-md text-xs border border-[var(--border)] text-[var(--muted-foreground)]">${esc(t('pausedBadge'))}</span>` : ''}</div></td>
+                        <td class="py-3 px-4 text-end whitespace-nowrap">
+                          <div class="inline-flex items-center gap-1.5">
+                            <button type="button" data-edit-id="${p.id}" class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-[var(--border)] hover:border-[var(--primary)]">${esc(t('edit'))}</button>
+                            <button type="button" data-toggle-active="${p.id}" class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-[var(--border)] hover:border-[var(--warning)]">${esc(p.active ? t('pause') : t('activate'))}</button>
+                            <button type="button" data-delete-id="${p.id}" class="px-2.5 py-1 rounded-lg text-xs font-semibold border border-[var(--error)]/40 text-[var(--error)] hover:bg-[var(--error)]/10">${esc(t('delete'))}</button>
+                          </div>
+                        </td>
+                      </tr>`).join('')}
+                  </tbody>
+                </table>
+              </div>
+              <div class="md:hidden divide-y divide-[var(--card-border)]">
+                ${rows.map(p => `
+                  <div class="p-3.5 space-y-2.5">
+                    <div class="flex items-start gap-3">
+                      <div class="w-16 h-12 rounded-lg overflow-hidden shrink-0 border border-[var(--border)]">${productVisualHTML(p, '-minv')}</div>
+                      <div class="min-w-0 flex-1"><div class="font-bold text-sm leading-snug">${esc(prodTitle(p))}</div><div class="text-xs text-[var(--muted-foreground)] font-mono">${esc(p.sku || '-')} • ${esc(formatPrice(p.price))}</div></div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                      ${stockBadgeHTML(p)}
+                      <div class="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--background)] p-1">
+                        <button type="button" data-stock-dec="${p.id}" class="w-7 h-7 rounded font-bold">−</button>
+                        <span class="min-w-[28px] text-center font-bold tabular-nums">${p.stock}</span>
+                        <button type="button" data-stock-inc="${p.id}" class="w-7 h-7 rounded font-bold">+</button>
+                        <button type="button" data-stock-plus5="${p.id}" class="px-2 h-7 rounded text-xs font-semibold text-[var(--success)]">+5</button>
+                      </div>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                      <button type="button" data-edit-id="${p.id}" class="flex-1 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)]">${esc(t('edit'))}</button>
+                      <button type="button" data-toggle-active="${p.id}" class="flex-1 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)]">${esc(p.active ? t('pause') : t('activate'))}</button>
+                      <button type="button" data-delete-id="${p.id}" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--error)]/40 text-[var(--error)]">${esc(t('delete'))}</button>
+                    </div>
+                  </div>`).join('')}
+              </div>
+            </div>
+
+            <section class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <h2 class="text-base font-bold">${esc(t('inventory.logsTitle'))}</h2>
+                <button id="exportLogsBtn" type="button" class="px-2.5 py-1 rounded-lg border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)]">${esc(t('inventory.exportLogsCsv'))}</button>
+              </div>
+              ${state.stockLogs.length === 0 ? `<p class="text-sm text-[var(--muted-foreground)]">${esc(t('inventory.noLogs'))}</p>` : `
+                <div class="divide-y divide-[var(--card-border)]">
+                  ${state.stockLogs.slice(0, 15).map(log => {
+                    const isNeg = log.delta < 0;
+                    const title = state.lang === 'en' ? (log.productTitleEn || log.productTitleAr) : (log.productTitleAr || log.productTitleEn);
+                    return `<div class="py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+                      <div class="min-w-0"><span class="font-semibold">${esc(title)}</span><span class="text-[var(--muted-foreground)]"> — ${esc(t('inventory.logTypes.' + log.type))}${log.note ? ' (' + esc(log.note) + ')' : ''}</span></div>
+                      <div class="flex items-center gap-3 shrink-0 tabular-nums"><span class="font-bold ${isNeg ? 'text-[var(--error)]' : 'text-[var(--success)]'}">${log.delta > 0 ? '+' + log.delta : log.delta}</span><span class="text-xs text-[var(--muted-foreground)]">→ ${log.newStock}</span><span class="text-xs text-[var(--muted-foreground)] hidden sm:inline">${esc(formatDate(log.date))}</span></div>
+                    </div>`;
+                  }).join('')}
+                </div>`}
+            </section>
+          </div>`;
+
+        document.getElementById('exportInvBtn').addEventListener('click', exportInventoryCsv);
+        document.getElementById('exportLogsBtn').addEventListener('click', exportLogsCsv);
+        document.getElementById('invAddBtn').addEventListener('click', () => openSellModal(null));
+        document.getElementById('resetDemoBtn').addEventListener('click', async () => {
+          if (!confirm(t('inventory.resetConfirm'))) return;
+          if (apiMode) {
+            try {
+              const boot = await apiRequest('/api/reset', { method: 'POST' });
+              state.settings = boot.settings; state.members = boot.members; state.products = boot.products;
+              state.orders = boot.orders; state.offers = boot.offers; state.stockLogs = boot.stockLogs;
+              state.cart = []; state.activeMemberId = state.members[0] ? state.members[0].id : 'm1';
+              renderAll(); showToast(t('toasts.dataReset'), 'success');
+            } catch (err) { showToast(err.message, 'error'); }
+          } else {
+            const lang = state.lang, cur = state.currency;
+            state = getDefaultData(); state.lang = lang; state.currency = cur;
+            saveLocalState(); renderAll(); showToast(t('toasts.dataReset'), 'success');
+          }
+        });
+        document.getElementById('invSearchInput').addEventListener('input', e => {
+          ui.invSearch = e.target.value; renderInventoryView(container);
+          const inp = document.getElementById('invSearchInput');
+          if (inp) { inp.focus(); inp.setSelectionRange(ui.invSearch.length, ui.invSearch.length); }
+        });
+        document.getElementById('invFilterSelect').addEventListener('change', e => { ui.invFilter = e.target.value; renderInventoryView(container); });
+        bindInventoryButtons(container);
+      }
+
+      /* ==================== MY LISTINGS VIEW ==================== */
+      function renderMyListingsView(container) {
+        const active = getActiveMember();
+        const mine = state.products.filter(p => p.sellerId === active.id);
+        container.innerHTML = `
+          <div class="space-y-5">
+            <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="text-xs text-[var(--muted-foreground)]">${esc(t('myListings.activeMember'))}</div>
+                <h1 class="text-lg sm:text-2xl font-extrabold">${esc(memberName(active))}</h1>
+                <p class="text-xs text-[var(--muted-foreground)] mt-0.5">${esc(active.garage || '')} • ${esc(memberCity(active))} • ${esc(t('myListings.switchTip'))}</p>
+              </div>
+              <button id="myAddBtn" type="button" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold hover:opacity-90">+ ${esc(t('sellBtn'))}</button>
+            </div>
+            ${mine.length === 0 ? `<div class="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--card)] p-10 text-center space-y-2"><div class="font-bold">${esc(t('myListings.empty'))}</div><p class="text-sm text-[var(--muted-foreground)]">${esc(t('myListings.emptyDesc'))}</p></div>` : `
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                ${mine.map(p => `
+                  <article class="rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-hidden flex flex-col">
+                    <div class="relative aspect-[16/10] w-full overflow-hidden">${productVisualHTML(p, '-my')}<div class="absolute top-2 start-2">${stockBadgeHTML(p)}</div>${!p.active ? `<span class="absolute top-2 end-2 px-2 py-0.5 rounded-md text-xs font-semibold bg-black/70 text-white">${esc(t('pausedBadge'))}</span>` : ''}</div>
+                    <div class="p-3.5 space-y-2.5 flex flex-col flex-1">
+                      <div class="font-bold text-sm leading-snug">${esc(prodTitle(p))}</div>
+                      <div class="flex items-center justify-between text-sm">
+                        <span class="font-extrabold tabular-nums">${esc(formatPrice(p.price))}</span>
+                        <div class="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5">
+                          <button type="button" data-stock-dec="${p.id}" class="w-6 h-6 rounded font-bold">−</button>
+                          <span class="min-w-[22px] text-center font-bold tabular-nums text-xs">${p.stock}</span>
+                          <button type="button" data-stock-inc="${p.id}" class="w-6 h-6 rounded font-bold">+</button>
+                        </div>
+                      </div>
+                      <div class="flex gap-2 mt-auto pt-2 border-t border-[var(--card-border)]">
+                        <button type="button" data-edit-id="${p.id}" class="flex-1 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] hover:border-[var(--primary)]">${esc(t('edit'))}</button>
+                        <button type="button" data-toggle-active="${p.id}" class="flex-1 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)]">${esc(p.active ? t('pause') : t('activate'))}</button>
+                        <button type="button" data-delete-id="${p.id}" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--error)]/40 text-[var(--error)]">${esc(t('delete'))}</button>
+                      </div>
+                    </div>
+                  </article>`).join('')}
+              </div>`}
+          </div>`;
+        document.getElementById('myAddBtn').addEventListener('click', () => openSellModal(null));
+        bindInventoryButtons(container);
+      }
+
+      /* ==================== ORDERS & OFFERS VIEW ==================== */
+      function exportOrdersCsv() {
+        const headers = ['Order ID', 'Date', 'Buyer Name', 'Buyer Phone', 'City', 'Delivery', 'Payment', 'Items', 'Total (EGP)'];
+        const rows = state.orders.map(o => [
+          o.id, new Date(o.date).toISOString(), o.buyerName, o.buyerPhone, o.buyerCity,
+          o.deliveryMethod, o.paymentMethod,
+          (o.items || []).map(i => `${i.titleEn || i.titleAr} x${i.qty}`).join('; '),
+          o.total
+        ]);
+        downloadCSV('mizo_ural_orders_' + new Date().toISOString().slice(0, 10) + '.csv', headers, rows);
+      }
+
+      function renderOrdersView(container) {
+        container.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <section class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h1 class="text-lg sm:text-xl font-extrabold">${esc(t('ordersTab.ordersTitle'))}</h1>
+                <button id="exportOrdersBtn" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-semibold hover:border-[var(--success)]">${esc(t('ordersTab.exportOrders'))}</button>
+              </div>
+              ${state.orders.length === 0 ? `<div class="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--card)] p-8 text-center space-y-1"><div class="font-bold text-sm">${esc(t('ordersTab.noOrders'))}</div><p class="text-xs text-[var(--muted-foreground)]">${esc(t('ordersTab.noOrdersDesc'))}</p></div>` : state.orders.map(o => {
+                const msg = state.lang === 'ar'
+                  ? `مرحباً ${o.buyerName}، بخصوص طلبك رقم ${o.id} بقيمة ${formatPrice(o.total)} من ${appName()}`
+                  : `Hello ${o.buyerName}, regarding your order ${o.id} (${formatPrice(o.total)}) from ${appName()}`;
+                return `
+                  <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+                      <span class="font-mono font-bold text-sm">${esc(o.id)}</span>
+                      <span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-[var(--success)]/15 text-[var(--success)] border border-[var(--success)]/30">${esc(t('ordersTab.statusCompleted'))}</span>
+                    </div>
+                    <div class="text-xs text-[var(--muted-foreground)] flex flex-wrap justify-between gap-2">
+                      <span>${esc(t('ordersTab.buyer'))}: <strong class="text-[var(--foreground)]">${esc(o.buyerName)}</strong> (${esc(o.buyerCity || '-')})</span>
+                      <span>${esc(formatDate(o.date))}</span>
+                    </div>
+                    <ul class="space-y-1 text-xs sm:text-sm pt-1">
+                      ${(o.items || []).map(it => {
+                        const itTitle = state.lang === 'en' ? (it.titleEn || it.titleAr) : (it.titleAr || it.titleEn);
+                        return `<li class="flex justify-between gap-2"><span>${esc(itTitle)} × <strong class="tabular-nums">${it.qty}</strong></span><span class="tabular-nums font-semibold">${esc(formatPrice(it.price * it.qty))}</span></li>`;
+                      }).join('')}
+                    </ul>
+                    <div class="pt-2 border-t border-[var(--card-border)] flex flex-wrap items-center justify-between gap-2">
+                      <div class="text-sm font-extrabold tabular-nums text-[var(--primary)]">${esc(t('cart.total'))}: ${esc(formatPrice(o.total))}</div>
+                      <div class="flex items-center gap-1.5">
+                        <button type="button" data-invoice-id="${o.id}" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-semibold hover:border-[var(--primary)]">${esc(t('ordersTab.printInvoice'))}</button>
+                        ${o.buyerPhone && o.buyerPhone !== '-' ? `<a href="${esc(waLink(o.buyerPhone, msg))}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg wa-btn text-xs font-semibold">${WA_ICON}<span>${esc(t('whatsapp'))}</span></a>` : ''}
+                      </div>
+                    </div>
+                  </div>`;
+              }).join('')}
+            </section>
+
+            <section class="space-y-3">
+              <h2 class="text-lg sm:text-xl font-extrabold">${esc(t('ordersTab.offersTitle'))}</h2>
+              ${state.offers.length === 0 ? `<div class="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--card)] p-8 text-center"><div class="text-sm text-[var(--muted-foreground)]">${esc(t('ordersTab.noOffers'))}</div></div>` : state.offers.map(of => {
+                const title = state.lang === 'en' ? (of.productTitleEn || of.productTitleAr) : (of.productTitleAr || of.productTitleEn);
+                const badgeCls = of.status === 'accepted' ? 'bg-[var(--success)]/15 text-[var(--success)] border-[var(--success)]/30'
+                  : of.status === 'rejected' ? 'bg-[var(--error)]/15 text-[var(--error)] border-[var(--error)]/30'
+                  : 'bg-[var(--warning)]/15 text-[var(--warning)] border-[var(--warning)]/30';
+                const offerWa = state.lang === 'ar'
+                  ? `مرحباً ${of.buyerName}، بخصوص عرضك رقم ${of.id} على: ${of.productTitleAr}`
+                  : `Hello ${of.buyerName}, regarding your offer ${of.id} on: ${of.productTitleEn || of.productTitleAr}`;
+                return `
+                  <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2"><span class="font-bold text-sm">${esc(title)}</span><span class="px-2 py-0.5 rounded-md text-xs font-semibold border ${badgeCls}">${esc(t('offer.status.' + of.status))}</span></div>
+                    <div class="text-xs text-[var(--muted-foreground)]">${esc(of.type === 'trade' ? t('offer.tradeOffer') : t('offer.priceOffer'))} • ${esc(of.buyerName)} • ${esc(formatDate(of.date))}</div>
+                    <div class="flex items-center justify-between text-sm"><span>${esc(t('qtyLabel'))}: <strong class="tabular-nums">${of.qty || 1}</strong></span><span class="font-extrabold tabular-nums">${esc(formatPrice(of.amount))}</span></div>
+                    ${of.note ? `<p class="text-xs p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]">${esc(of.note)}</p>` : ''}
+                    <div class="flex flex-wrap gap-2 pt-1">
+                      ${of.status === 'pending' ? `<button type="button" data-accept-offer="${of.id}" class="flex-1 py-1.5 rounded-lg text-xs font-semibold bg-[var(--success)] text-white hover:opacity-90">${esc(t('offer.accept'))}</button><button type="button" data-reject-offer="${of.id}" class="flex-1 py-1.5 rounded-lg text-xs font-semibold border border-[var(--error)]/40 text-[var(--error)] hover:bg-[var(--error)]/10">${esc(t('offer.reject'))}</button>` : ''}
+                      ${of.buyerPhone ? `<a href="${esc(waLink(of.buyerPhone, offerWa))}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg wa-btn text-xs font-semibold">${WA_ICON}<span>${esc(t('whatsapp'))}</span></a>` : ''}
+                    </div>
+                  </div>`;
+              }).join('')}
+            </section>
+          </div>`;
+
+        document.getElementById('exportOrdersBtn').addEventListener('click', exportOrdersCsv);
+        container.querySelectorAll('[data-invoice-id]').forEach(btn => btn.addEventListener('click', () => openInvoiceModal(btn.getAttribute('data-invoice-id'))));
+        container.querySelectorAll('[data-accept-offer]').forEach(btn => btn.addEventListener('click', () => handleOfferDecision(btn.getAttribute('data-accept-offer'), 'accepted')));
+        container.querySelectorAll('[data-reject-offer]').forEach(btn => btn.addEventListener('click', () => handleOfferDecision(btn.getAttribute('data-reject-offer'), 'rejected')));
+      }
+
+      async function handleOfferDecision(offerId, decision) {
+        if (apiMode) {
+          try {
+            const boot = await apiRequest(`/api/offers/${encodeURIComponent(offerId)}/decision`, { method: 'POST', body: JSON.stringify({ decision }) });
+            state.products = boot.products; state.orders = boot.orders; state.offers = boot.offers; state.stockLogs = boot.stockLogs;
+            clampCartToStock(); renderAll();
+            if (decision === 'accepted') showToast(t('offer.acceptedMsg'), 'success');
+          } catch (err) { showToast(err.message, 'error'); }
+          return;
+        }
+        const offer = state.offers.find(o => o.id === offerId);
+        if (!offer || offer.status !== 'pending') return;
+        if (decision === 'accepted') {
+          const p = state.products.find(x => x.id === offer.productId);
+          const reqQty = Math.max(1, Number(offer.qty) || 1);
+          if (p && p.stock < reqQty) { showToast(t('toasts.outOfStock'), 'error'); return; }
+          if (p) { p.stock -= reqQty; logStockMovement(p, 'offer', -reqQty, offer.id); }
+          offer.status = 'accepted';
+          state.orders.unshift({
+            id: 'ORD-' + Math.floor(1000 + Math.random() * 9000), date: Date.now(),
+            buyerName: offer.buyerName, buyerPhone: offer.buyerPhone || '-',
+            buyerCity: state.lang === 'ar' ? 'عرض متفق عليه' : 'Agreed Offer',
+            deliveryMethod: 'pickup', paymentMethod: 'cod', shippingFee: 0,
+            total: Number(offer.amount) * reqQty,
+            items: [{ productId: offer.productId, titleAr: offer.productTitleAr, titleEn: offer.productTitleEn, qty: reqQty, price: Number(offer.amount) }]
+          });
+          clampCartToStock(); saveLocalState(); renderAll(); showToast(t('offer.acceptedMsg'), 'success');
+        } else { offer.status = 'rejected'; saveLocalState(); renderAll(); }
+      }
+
+      /* ==================== MEMBERS VIEW ==================== */
+      function renderMembersView(container) {
+        container.innerHTML = `
+          <div class="space-y-5">
+            <div>
+              <h1 class="text-xl sm:text-2xl font-extrabold">${esc(t('membersTab.title'))}</h1>
+              <p class="text-sm text-[var(--muted-foreground)]">${esc(t('membersTab.desc'))}</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              ${state.members.map(m => {
+                const isActive = m.id === state.activeMemberId;
+                const count = state.products.filter(p => p.sellerId === m.id).length;
+                return `
+                  <div class="rounded-2xl border ${isActive ? 'border-[var(--primary)] ring-1 ring-[var(--primary)]' : 'border-[var(--border)]'} bg-[var(--card)] p-4 flex flex-col gap-2.5">
+                    <div class="flex items-start justify-between gap-2">
+                      <div class="w-10 h-10 rounded-full bg-[var(--primary)]/15 text-[var(--primary)] flex items-center justify-center font-extrabold text-base shrink-0">${esc((memberName(m) || '?').charAt(0))}</div>
+                      ${isActive ? `<span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">${esc(t('membersTab.currentBadge'))}</span>` : ''}
+                    </div>
+                    <div><div class="font-bold text-sm">${esc(memberName(m))}</div><div class="text-xs text-[var(--muted-foreground)]">${esc(memberCity(m))} • ${esc(m.phone)}</div></div>
+                    <div class="text-xs p-2 rounded-lg bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)]">${esc(t('membersTab.garageLabel'))}:</div><div class="font-semibold">${esc(m.garage || '-')}</div></div>
+                    <div class="text-xs text-[var(--muted-foreground)] tabular-nums">${count} ${esc(t('membersTab.listingsCount'))}</div>
+                    <div class="mt-auto flex gap-1.5">
+                      ${!isActive ? `<button type="button" data-switch-member="${m.id}" class="flex-1 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] hover:border-[var(--primary)] transition">${esc(t('membersTab.switchBtn'))}</button>` : ''}
+                      <a href="${esc(waLink(m.phone, state.lang === 'ar' ? `مرحباً ${m.nameAr}، أتواصل معك من ${appName()}` : `Hello ${m.nameEn || m.nameAr} from ${appName()}`))}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-3 py-2 rounded-lg wa-btn text-xs font-semibold ${isActive ? 'flex-1 gap-1.5' : ''}">${WA_ICON}${isActive ? `<span>${esc(t('whatsapp'))}</span>` : ''}</a>
+                    </div>
+                  </div>`;
+              }).join('')}
+            </div>
+
+            <form id="addMemberForm" class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3">
+              <h2 class="font-bold text-base">${esc(t('membersTab.editProfileTitle'))}</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <input name="name" required placeholder="${esc(t('membersTab.namePlaceholder'))}" class="px-3 py-2 text-sm rounded-lg border border-[var(--border)]" />
+                <input name="city" required placeholder="${esc(t('membersTab.cityPlaceholder'))}" class="px-3 py-2 text-sm rounded-lg border border-[var(--border)]" />
+                <input name="phone" required placeholder="${esc(t('membersTab.phonePlaceholder'))}" class="px-3 py-2 text-sm rounded-lg border border-[var(--border)]" />
+                <input name="garage" placeholder="${esc(t('membersTab.garagePlaceholder'))}" class="px-3 py-2 text-sm rounded-lg border border-[var(--border)]" />
+              </div>
+              <button type="submit" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-semibold hover:opacity-90">${esc(t('membersTab.saveProfile'))}</button>
+            </form>
+          </div>`;
+
+        container.querySelectorAll('[data-switch-member]').forEach(btn => btn.addEventListener('click', () => {
+          state.activeMemberId = btn.getAttribute('data-switch-member'); saveLocalState(); renderAll();
+        }));
+        document.getElementById('addMemberForm').addEventListener('submit', async e => {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          const nm = String(fd.get('name') || '').trim();
+          const city = String(fd.get('city') || '').trim();
+          const phone = String(fd.get('phone') || '').trim();
+          const garage = String(fd.get('garage') || '').trim() || 'Ural 650';
+          if (!nm || !city) return;
+          const payload = { id: 'm-' + Date.now(), nameAr: nm, nameEn: nm, cityAr: city, cityEn: city, phone, garage, verified: false };
+          if (apiMode) {
+            try {
+              const saved = await apiRequest('/api/members', { method: 'POST', body: JSON.stringify(payload) });
+              state.members.push(saved); state.activeMemberId = saved.id;
+              renderAll(); showToast(t('membersTab.memberAdded'), 'success');
+            } catch (err) { showToast(err.message, 'error'); }
+          } else {
+            state.members.push(payload); state.activeMemberId = payload.id;
+            saveLocalState(); renderAll(); showToast(t('membersTab.memberAdded'), 'success');
+          }
+        });
+      }
+
+      /* ==================== SETTINGS & BRANDING VIEW ==================== */
+      function renderSettingsView(container) {
+        const s = state.settings || getDefaultSettings();
+        ui.draftLogo = s.logoData || '';
+        const models = getModelsList().slice(1);
+        container.innerHTML = `
+          <div class="space-y-5 max-w-4xl">
+            <div>
+              <h1 class="text-xl sm:text-2xl font-extrabold">${esc(t('settingsTab.title'))}</h1>
+              <p class="text-sm text-[var(--muted-foreground)]">${esc(t('settingsTab.desc'))}</p>
+            </div>
+
+            <form id="settingsForm" class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-6 space-y-4">
+              <h2 class="font-bold text-base pb-2 border-b border-[var(--card-border)]">${esc(t('settingsTab.brandSection'))}</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div><label class="block text-xs font-semibold mb-1">${esc(t('settingsTab.appNameAr'))}</label><input name="appNameAr" required value="${esc(s.appNameAr)}" class="w-full px-3 py-2 text-sm rounded-lg border border-[var(--border)]" /></div>
+                <div><label class="block text-xs font-semibold mb-1">${esc(t('settingsTab.appNameEn'))}</label><input name="appNameEn" required value="${esc(s.appNameEn)}" class="w-full px-3 py-2 text-sm rounded-lg border border-[var(--border)]" /></div>
+                <div><label class="block text-xs font-semibold mb-1">${esc(t('settingsTab.appSubAr'))}</label><input name="appSubtitleAr" value="${esc(s.appSubtitleAr)}" class="w-full px-3 py-2 text-sm rounded-lg border border-[var(--border)]" /></div>
+                <div><label class="block text-xs font-semibold mb-1">${esc(t('settingsTab.appSubEn'))}</label><input name="appSubtitleEn" value="${esc(s.appSubtitleEn)}" class="w-full px-3 py-2 text-sm rounded-lg border border-[var(--border)]" /></div>
+                <div><label class="block text-xs font-semibold mb-1">${esc(t('settingsTab.supportWa'))}</label><input name="supportWhatsapp" value="${esc(s.supportWhatsapp)}" class="w-full px-3 py-2 text-sm font-mono rounded-lg border border-[var(--border)]" /></div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div><label class="block text-xs font-semibold mb-1">${esc(t('settingsTab.usdRate'))}</label><input name="usdRate" type="number" min="1" step="0.5" value="${esc(s.usdRate)}" class="w-full px-3 py-2 text-sm tabular-nums rounded-lg border border-[var(--border)]" /></div>
+                  <div><label class="block text-xs font-semibold mb-1">${esc(t('settingsTab.shippingFee'))}</label><input name="shippingFee" type="number" min="0" step="10" value="${esc(s.shippingFee)}" class="w-full px-3 py-2 text-sm tabular-nums rounded-lg border border-[var(--border)]" /></div>
+                </div>
+              </div>
+
+              <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)] flex flex-wrap items-center gap-3">
+                <div id="logoPreviewBox" class="w-14 h-14 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center overflow-hidden shrink-0">
+                  ${ui.draftLogo ? `<img src="${esc(ui.draftLogo)}" class="w-full h-full object-cover" />` : DEFAULT_EMBLEM_SVG}
+                </div>
+                <div class="flex-1 min-w-[200px] space-y-1.5">
+                  <label class="block text-xs font-semibold">${esc(t('settingsTab.customLogo'))}</label>
+                  <input id="logoFileInput" type="file" accept="image/*" class="w-full text-xs file:me-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-[var(--primary)] file:text-[var(--primary-foreground)] file:font-semibold" />
+                </div>
+                <button type="button" id="resetLogoBtn" class="px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-semibold hover:border-[var(--error)]">${esc(t('settingsTab.resetLogo'))}</button>
+              </div>
+
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold hover:opacity-90">${esc(t('settingsTab.saveBtn'))}</button>
+            </form>
+
+            <!-- Models Management -->
+            <section class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-6 space-y-3">
+              <h2 class="font-bold text-base">${esc(t('settingsTab.modelsSection'))}</h2>
+              <div class="flex flex-wrap gap-2">
+                ${models.map(m => `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-semibold">${esc(m)}<button type="button" data-del-model="${esc(m)}" class="text-[var(--error)] font-bold hover:opacity-70">×</button></span>`).join('')}
+              </div>
+              <form id="addModelForm" class="flex flex-wrap gap-2 pt-1">
+                <input name="modelName" required placeholder="${esc(t('settingsTab.addModelPlaceholder'))}" class="flex-1 min-w-[200px] px-3 py-2 text-sm rounded-lg border border-[var(--border)]" />
+                <button type="submit" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold">${esc(t('settingsTab.addModelBtn'))}</button>
+              </form>
+            </section>
+
+            <!-- Backup & Restore -->
+            <section class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-6 space-y-3">
+              <h2 class="font-bold text-base">${esc(t('settingsTab.backupSection'))}</h2>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">${esc(t('settingsTab.backupDesc'))}</p>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button type="button" id="exportBackupBtn" class="px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs sm:text-sm font-semibold hover:border-[var(--primary)]">${esc(t('settingsTab.exportBackup'))}</button>
+                <label class="px-4 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs sm:text-sm font-semibold hover:border-[var(--primary)] cursor-pointer">
+                  <span>${esc(t('settingsTab.importBackup'))}</span>
+                  <input id="importBackupInput" type="file" accept="application/json" class="hidden" />
+                </label>
+              </div>
+            </section>
+          </div>`;
+
+        document.getElementById('logoFileInput').addEventListener('change', e => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          resizeImageFile(f, 256, 0.85, dataUrl => {
+            ui.draftLogo = dataUrl;
+            document.getElementById('logoPreviewBox').innerHTML = `<img src="${esc(dataUrl)}" class="w-full h-full object-cover" />`;
+          });
+        });
+        document.getElementById('resetLogoBtn').addEventListener('click', () => {
+          ui.draftLogo = '';
+          document.getElementById('logoPreviewBox').innerHTML = DEFAULT_EMBLEM_SVG;
+        });
+
+        async function persistSettings(newSettings) {
+          if (apiMode) {
+            const saved = await apiRequest('/api/settings', { method: 'PUT', body: JSON.stringify(newSettings) });
+            state.settings = saved;
+          } else {
+            state.settings = newSettings;
+            saveLocalState();
+          }
+          renderAll();
+          showToast(t('settingsTab.savedMsg'), 'success');
+        }
+
+        document.getElementById('settingsForm').addEventListener('submit', async e => {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          const next = Object.assign({}, state.settings, {
+            appNameAr: String(fd.get('appNameAr') || '').trim() || 'ميزو ملاك الاورال الروسي',
+            appNameEn: String(fd.get('appNameEn') || '').trim() || 'Mizo Russian Ural Owners',
+            appSubtitleAr: String(fd.get('appSubtitleAr') || '').trim(),
+            appSubtitleEn: String(fd.get('appSubtitleEn') || '').trim(),
+            supportWhatsapp: String(fd.get('supportWhatsapp') || '').trim(),
+            usdRate: Math.max(1, Number(fd.get('usdRate')) || 50),
+            shippingFee: Math.max(0, Number(fd.get('shippingFee')) || 0),
+            logoData: ui.draftLogo
+          });
+          try { await persistSettings(next); } catch (err) { showToast(err.message, 'error'); }
+        });
+
+        container.querySelectorAll('[data-del-model]').forEach(btn => btn.addEventListener('click', async () => {
+          const target = btn.getAttribute('data-del-model');
+          const nextModels = getModelsList().filter(m => m !== target);
+          try { await persistSettings(Object.assign({}, state.settings, { models: nextModels })); } catch (err) { showToast(err.message, 'error'); }
+        }));
+
+        document.getElementById('addModelForm').addEventListener('submit', async e => {
+          e.preventDefault();
+          const nm = String(new FormData(e.target).get('modelName') || '').trim();
+          if (!nm) return;
+          const nextModels = getModelsList();
+          if (!nextModels.includes(nm)) nextModels.push(nm);
+          try { await persistSettings(Object.assign({}, state.settings, { models: nextModels })); } catch (err) { showToast(err.message, 'error'); }
+        });
+
+        document.getElementById('exportBackupBtn').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url; a.download = 'mizo_ural_backup_' + new Date().toISOString().slice(0, 10) + '.json';
+          document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+        });
+
+        document.getElementById('importBackupInput').addEventListener('change', e => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = ev => {
+            try {
+              const parsed = JSON.parse(String(ev.target.result));
+              if (!parsed || !Array.isArray(parsed.products) || !Array.isArray(parsed.members)) throw new Error('bad');
+              state = parsed;
+              state.settings = Object.assign(getDefaultSettings(), state.settings || {});
+              saveLocalState(); renderAll(); showToast(t('settingsTab.importOk'), 'success');
+            } catch (err) { showToast(t('settingsTab.importErr'), 'error'); }
+          };
+          reader.readAsText(file);
+        });
+      }
+
+      /* ==================== ACTION BINDERS ==================== */
+      function bindProductActionButtons(container) {
+        container.querySelectorAll('[data-view-id]').forEach(btn => btn.addEventListener('click', () => openProductModal(btn.getAttribute('data-view-id'))));
+        container.querySelectorAll('[data-add-cart]').forEach(btn => btn.addEventListener('click', () => addToCart(btn.getAttribute('data-add-cart'), 1)));
+        container.querySelectorAll('[data-offer-id]').forEach(btn => btn.addEventListener('click', () => openOfferModal(btn.getAttribute('data-offer-id'))));
+      }
+
+      function bindInventoryButtons(container) {
+        container.querySelectorAll('[data-stock-inc]').forEach(btn => btn.addEventListener('click', () => adjustStock(btn.getAttribute('data-stock-inc'), 1, 'restock')));
+        container.querySelectorAll('[data-stock-dec]').forEach(btn => btn.addEventListener('click', () => adjustStock(btn.getAttribute('data-stock-dec'), -1, 'manual')));
+        container.querySelectorAll('[data-stock-plus5]').forEach(btn => btn.addEventListener('click', () => adjustStock(btn.getAttribute('data-stock-plus5'), 5, 'restock')));
+        container.querySelectorAll('[data-edit-id]').forEach(btn => btn.addEventListener('click', () => openSellModal(btn.getAttribute('data-edit-id'))));
+        container.querySelectorAll('[data-toggle-active]').forEach(btn => btn.addEventListener('click', async () => {
+          const p = state.products.find(x => x.id === btn.getAttribute('data-toggle-active'));
+          if (!p) return;
+          if (apiMode) {
+            try {
+              const updated = await apiRequest(`/api/products/${encodeURIComponent(p.id)}`, { method: 'PUT', body: JSON.stringify(Object.assign({}, p, { active: !p.active })) });
+              Object.assign(p, updated);
+            } catch (err) { showToast(err.message, 'error'); return; }
+          } else { p.active = !p.active; saveLocalState(); }
+          clampCartToStock(); renderAll();
+        }));
+        container.querySelectorAll('[data-delete-id]').forEach(btn => btn.addEventListener('click', async () => {
+          if (!confirm(t('confirmDelete'))) return;
+          const id = btn.getAttribute('data-delete-id');
+          if (apiMode) {
+            try { await apiRequest(`/api/products/${encodeURIComponent(id)}`, { method: 'DELETE' }); }
+            catch (err) { showToast(err.message, 'error'); return; }
+          }
+          state.products = state.products.filter(x => x.id !== id);
+          state.cart = state.cart.filter(x => x.productId !== id);
+          if (!apiMode) saveLocalState();
+          renderAll(); showToast(t('toasts.productDeleted'), 'success');
+        }));
+      }
+
+      async function adjustStock(productId, delta, logType) {
+        const p = state.products.find(x => x.id === productId);
+        if (!p) return;
+        if (apiMode) {
+          try {
+            const res = await apiRequest(`/api/products/${encodeURIComponent(productId)}/stock`, { method: 'POST', body: JSON.stringify({ delta, type: logType }) });
+            Object.assign(p, res.product);
+            if (res.log) state.stockLogs.unshift(res.log);
+            clampCartToStock(); renderAll(); showToast(t('toasts.stockUpdated'), 'success');
+          } catch (err) { showToast(err.message, 'error'); }
+          return;
+        }
+        const next = Math.max(0, Number(p.stock || 0) + delta);
+        const realDelta = next - p.stock;
+        if (realDelta === 0) return;
+        p.stock = next;
+        logStockMovement(p, logType || (realDelta > 0 ? 'restock' : 'manual'), realDelta, '');
+        clampCartToStock(); saveLocalState(); renderAll(); showToast(t('toasts.stockUpdated'), 'success');
+      }
+
+      function addToCart(productId, qty) {
+        const p = state.products.find(x => x.id === productId);
+        if (!p || !p.active || p.stock <= 0) { showToast(t('toasts.outOfStock'), 'error'); return; }
+        const existing = state.cart.find(i => i.productId === productId);
+        const addQty = Math.max(1, Number(qty) || 1);
+        if (existing) {
+          if (existing.qty + addQty > p.stock) { existing.qty = p.stock; showToast(t('cart.maxStockHit'), 'warning'); }
+          else { existing.qty += addQty; showToast(t('toasts.addedCart'), 'success'); }
+        } else { state.cart.push({ productId, qty: Math.min(addQty, p.stock) }); showToast(t('toasts.addedCart'), 'success'); }
+        if (!apiMode) saveLocalState();
+        applyDirection();
+      }
+
+      /* ==================== MODALS ==================== */
+      function showModal(id) { const el = document.getElementById(id); el.classList.remove('hidden'); el.classList.add('flex'); }
+      function hideModal(id) { const el = document.getElementById(id); el.classList.add('hidden'); el.classList.remove('flex'); }
+
+      function openProductModal(productId) {
+        const p = state.products.find(x => x.id === productId);
+        if (!p) return;
+        let selectedQty = 1;
+        const isOut = p.stock <= 0;
+        const waMsg = state.lang === 'ar'
+          ? `مرحباً ${p.sellerName}، أستفسر عن: ${p.titleAr} (${p.sku}) - السعر: ${formatPrice(p.price)} عبر ${appName()}`
+          : `Hello ${p.sellerName}, inquiring about: ${p.titleEn || p.titleAr} (${p.sku}) - ${formatPrice(p.price)} via ${appName()}`;
+        const body = document.getElementById('productModalBody');
+        body.innerHTML = `
+          <div class="relative">
+            <button type="button" data-close-modal="productModal" class="absolute top-3 end-3 z-10 w-8 h-8 rounded-full bg-black/60 text-white flex items-center justify-center font-bold">×</button>
+            <div class="aspect-[16/9] sm:aspect-[21/9] w-full overflow-hidden bg-[var(--background)]">${productVisualHTML(p, '-detail')}</div>
+          </div>
+          <div class="p-4 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">${stockBadgeHTML(p)}<span class="px-2 py-0.5 rounded-md text-xs border border-[var(--border)] bg-[var(--background)]">${esc(t('conditions.' + p.condition))}</span><span class="px-2 py-0.5 rounded-md text-xs border border-[var(--border)] bg-[var(--background)]">${esc(t('categories.' + p.category))}</span></div>
+              <span class="font-mono text-xs text-[var(--muted-foreground)]">${esc(t('skuLabel'))}: ${esc(p.sku || '-')}</span>
+            </div>
+            <div><h2 class="text-lg sm:text-2xl font-extrabold leading-snug">${esc(prodTitle(p))}</h2><div class="text-2xl font-extrabold tabular-nums text-[var(--primary)] mt-1">${esc(formatPrice(p.price))}</div></div>
+            <p class="text-sm leading-relaxed text-[var(--muted-foreground)]">${esc(prodDesc(p))}</p>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+              <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)]">${esc(t('modelLabel'))}</div><div class="font-semibold mt-0.5">${esc(p.model)}</div></div>
+              <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)]">${esc(t('sellerLabel'))}</div><div class="font-semibold mt-0.5">${esc(p.sellerName)}</div></div>
+              <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)]">${esc(t('locationLabel'))}</div><div class="font-semibold mt-0.5">${esc(prodCity(p))}</div></div>
+              <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)]">${esc(t('phoneLabel'))}</div><div class="font-mono font-semibold mt-0.5">${esc(p.sellerPhone || '-')}</div></div>
+            </div>
+            <div class="pt-3 border-t border-[var(--card-border)] flex flex-wrap items-center gap-2">
+              ${!isOut ? `<div class="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--background)] p-1"><button type="button" id="detQtyDec" class="w-8 h-8 rounded font-bold">−</button><span id="detQtyVal" class="min-w-[30px] text-center font-bold tabular-nums">1</span><button type="button" id="detQtyInc" class="w-8 h-8 rounded font-bold">+</button></div>` : ''}
+              <button type="button" id="detAddCart" ${isOut ? 'disabled' : ''} class="flex-1 min-w-[130px] py-2.5 px-4 rounded-xl text-sm font-semibold ${isOut ? 'bg-[var(--background)] text-[var(--muted-foreground)] border border-[var(--border)] cursor-not-allowed' : 'bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90'}">${esc(isOut ? t('stockBadge.out') : t('addToCart'))}</button>
+              <button type="button" id="detBuyNow" ${isOut ? 'disabled' : ''} class="py-2.5 px-4 rounded-xl text-sm font-semibold border border-[var(--primary)] text-[var(--primary)] hover:bg-[var(--primary)]/10 ${isOut ? 'hidden' : ''}">${esc(t('buyNow'))}</button>
+              <button type="button" id="detOffer" class="py-2.5 px-3 rounded-xl text-sm font-semibold border border-[var(--border)] bg-[var(--background)] hover:border-[var(--primary)]">${esc(t('makeOffer'))}</button>
+              <a href="${esc(waLink(p.sellerPhone, waMsg))}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 py-2.5 px-4 rounded-xl wa-btn text-sm font-semibold">${WA_ICON}<span>${esc(t('whatsapp'))}</span></a>
+            </div>
+          </div>`;
+        body.querySelector('[data-close-modal="productModal"]').addEventListener('click', () => hideModal('productModal'));
+        if (!isOut) {
+          document.getElementById('detQtyDec').addEventListener('click', () => { selectedQty = Math.max(1, selectedQty - 1); document.getElementById('detQtyVal').textContent = String(selectedQty); });
+          document.getElementById('detQtyInc').addEventListener('click', () => { selectedQty = Math.min(p.stock, selectedQty + 1); document.getElementById('detQtyVal').textContent = String(selectedQty); });
+          document.getElementById('detAddCart').addEventListener('click', () => { addToCart(p.id, selectedQty); hideModal('productModal'); });
+          document.getElementById('detBuyNow').addEventListener('click', () => { addToCart(p.id, selectedQty); hideModal('productModal'); openCartModal(); });
+        }
+        document.getElementById('detOffer').addEventListener('click', () => { hideModal('productModal'); openOfferModal(p.id); });
+        showModal('productModal');
+      }
+
+      function openSellModal(productId) {
+        ui.editingProductId = productId || null;
+        const existing = productId ? state.products.find(x => x.id === productId) : null;
+        const active = getActiveMember();
+        ui.draftPhoto = existing ? (existing.photo || '') : '';
+        ui.draftArt = existing ? (existing.art || 'engine_pistons') : 'engine_pistons';
+        const models = getModelsList();
+        const body = document.getElementById('sellModalBody');
+        body.innerHTML = `
+          <form id="sellForm" class="p-4 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+              <h2 class="text-lg font-extrabold">${esc(existing ? t('form.editTitle') : t('form.addTitle'))}</h2>
+              <button type="button" data-close-modal="sellModal" class="w-8 h-8 rounded-full border border-[var(--border)] flex items-center justify-center font-bold">×</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div><label class="block text-xs font-semibold mb-1">${esc(t('form.titleAr'))} *</label><input name="titleAr" required value="${esc(existing ? existing.titleAr : '')}" class="w-full px-3 py-2 text-sm rounded-lg border border-[var(--border)]" /></div>
+              <div><label class="block text-xs font-semibold mb-1">${esc(t('form.titleEn'))}</label><input name="titleEn" value="${esc(existing ? existing.titleEn : '')}" class="w-full px-3 py-2 text-sm rounded-lg border border-[var(--border)]" /></div>
+              <div><label class="block text-xs font-semibold mb-1">${esc(t('form.category'))}</label><select name="category" class="w-full px-3 py-2 text-sm rounded-lg border border-[var(--border)]">${['motorcycles', 'engine', 'drivetrain', 'electrical', 'body', 'tires', 'accessories'].map(c => `<option value="${c}" ${existing && existing.category === c ? 'selected' : ''}>${esc(t('categories.' + c))}</option>`).join('')}</select></div>
+              <div><label class="block text-xs font-semibold mb-1">${esc(t('form.model'))}</label><select name="model" class="w-full px-3 py-2 text-sm rounded-lg border border-[var(--border)]">${models.map(m => `<option value="${esc(m)}" ${existing && existing.model === m ? 'selected' : ''}>${esc(m)}</option>`).join('')}</select></div>
+              <div><label class="block text-xs font-semibold mb-1">${esc(t('form.condition'))}</label><select name="condition" class="w-full px-3 py-2 text-sm rounded-lg border border-[var(--border)]">${['new', 'used_excellent', 'used_good', 'refurbished'].map(c => `<option value="${c}" ${existing && existing.condition === c ? 'selected' : ''}>${esc(t('conditions.' + c))}</option>`).join('')}</select></div>
+              <div><label class="block text-xs font-semibold mb-1">${esc(t('form.sku'))}</label><input name="sku" value="${esc(existing ? existing.sku : '')}" placeholder="URL-PART-01" class="w-full px-3 py-2 text-sm font-mono rounded-lg border border-[var(--border)]" /></div>
+              <div><label class="block text-xs font-semibold mb-1">${esc(t('form.price'))} *</label><input name="price" type="number" min="1" step="1" required value="${existing ? existing.price : ''}" class="w-full px-3 py-2 text-sm rounded-lg border border-[var(--border)] tabular-nums" /></div>
+              <div class="grid grid-cols-2 gap-2">
+                <div><label class="block text-xs font-semibold mb-1">${esc(t('form.stock'))} *</label><input name="stock" type="number" min="0" step="1" required value="${existing ? existing.stock : 1}" class="w-full px-3 py-2 text-sm rounded-lg border border-[var(--border)] tabular-nums" /></div>
+                <div><label class="block text-xs font-semibold mb-1">${esc(t('form.lowStockAt'))}</label><input name="lowStockAt" type="number" min="1" step="1" value="${existing ? (existing.lowStockAt || 3) : 3}" class="w-full px-3 py-2 text-sm rounded-lg border border-[var(--border)] tabular-nums" /></div>
+              </div>
+              <div><label class="block text-xs font-semibold mb-1">${esc(t('form.sellerName'))}</label><input name="sellerName" value="${esc(existing ? existing.sellerName : memberName(active))}" class="w-full px-3 py-2 text-sm rounded-lg border border-[var(--border)]" /></div>
+              <div><label class="block text-xs font-semibold mb-1">${esc(t('form.sellerPhone'))}</label><input name="sellerPhone" value="${esc(existing ? existing.sellerPhone : active.phone)}" class="w-full px-3 py-2 text-sm font-mono rounded-lg border border-[var(--border)]" /></div>
+              <div class="sm:col-span-2"><label class="block text-xs font-semibold mb-1">${esc(t('form.city'))}</label><input name="city" value="${esc(existing ? prodCity(existing) : memberCity(active))}" class="w-full px-3 py-2 text-sm rounded-lg border border-[var(--border)]" /></div>
+              <div class="sm:col-span-2"><label class="block text-xs font-semibold mb-1">${esc(t('form.description'))}</label><textarea name="description" rows="2" class="w-full px-3 py-2 text-sm rounded-lg border border-[var(--border)]">${esc(existing ? prodDesc(existing) : '')}</textarea></div>
+            </div>
+            <div class="space-y-2 p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
+              <div class="flex flex-wrap items-center justify-between gap-2"><label class="text-xs font-semibold">${esc(t('form.photo'))}</label><button type="button" id="clearPhotoBtn" class="text-xs text-[var(--error)] ${ui.draftPhoto ? '' : 'hidden'}">${esc(t('form.removePhoto'))}</button></div>
+              <div class="flex flex-col sm:flex-row gap-3 items-center">
+                <div id="draftPreview" class="w-full sm:w-36 aspect-[16/10] rounded-lg overflow-hidden border border-[var(--border)] shrink-0">${ui.draftPhoto ? `<img src="${esc(ui.draftPhoto)}" class="w-full h-full object-cover" />` : renderArtSVG(ui.draftArt, 'draft')}</div>
+                <div class="flex-1 w-full space-y-2">
+                  <input id="photoFileInput" type="file" accept="image/*" class="w-full text-xs file:me-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-[var(--primary)] file:text-[var(--primary-foreground)] file:font-semibold" />
+                  <div class="text-xs text-[var(--muted-foreground)]">${esc(t('form.presetArt'))}:</div>
+                  <div class="flex flex-wrap gap-1">${ART_KEYS.slice(0, 8).map(k => `<button type="button" data-pick-art="${k}" class="px-2 py-1 rounded text-xs border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">${esc(k.replace('_', ' '))}</button>`).join('')}</div>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-2 border-t border-[var(--card-border)]">
+              <button type="button" data-close-modal="sellModal" class="px-4 py-2 rounded-lg text-sm font-semibold border border-[var(--border)]">${esc(t('form.cancelBtn'))}</button>
+              <button type="submit" class="px-5 py-2 rounded-lg text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">${esc(existing ? t('form.updateBtn') : t('form.saveBtn'))}</button>
+            </div>
+          </form>`;
+        body.querySelectorAll('[data-close-modal="sellModal"]').forEach(b => b.addEventListener('click', () => hideModal('sellModal')));
+        const previewEl = document.getElementById('draftPreview');
+        const clearBtn = document.getElementById('clearPhotoBtn');
+        document.getElementById('photoFileInput').addEventListener('change', e => {
+          const f = e.target.files && e.target.files[0];
+          if (!f) return;
+          resizeImageFile(f, 640, 0.78, dataUrl => {
+            ui.draftPhoto = dataUrl; previewEl.innerHTML = `<img src="${esc(dataUrl)}" class="w-full h-full object-cover" />`; clearBtn.classList.remove('hidden');
+          });
+        });
+        clearBtn.addEventListener('click', () => { ui.draftPhoto = ''; previewEl.innerHTML = renderArtSVG(ui.draftArt, 'draft'); clearBtn.classList.add('hidden'); });
+        body.querySelectorAll('[data-pick-art]').forEach(btn => btn.addEventListener('click', () => {
+          ui.draftArt = btn.getAttribute('data-pick-art'); ui.draftPhoto = ''; previewEl.innerHTML = renderArtSVG(ui.draftArt, 'draft'); clearBtn.classList.add('hidden');
+        }));
+
+        document.getElementById('sellForm').addEventListener('submit', async e => {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          const titleAr = String(fd.get('titleAr') || '').trim();
+          const titleEn = String(fd.get('titleEn') || '').trim() || titleAr;
+          const price = Number(fd.get('price'));
+          const stock = Math.max(0, Math.floor(Number(fd.get('stock'))));
+          const lowStockAt = Math.max(1, Math.floor(Number(fd.get('lowStockAt')) || 3));
+          if (!titleAr || isNaN(price) || price <= 0) { showToast(t('form.requiredErr'), 'error'); return; }
+          const cityVal = String(fd.get('city') || '').trim() || memberCity(active);
+          const descVal = String(fd.get('description') || '').trim();
+          const payload = {
+            titleAr, titleEn, category: String(fd.get('category')), model: String(fd.get('model')),
+            condition: String(fd.get('condition')), sku: String(fd.get('sku') || '').trim() || ('URL-' + Math.floor(1000 + Math.random() * 9000)),
+            price, stock, lowStockAt,
+            sellerName: String(fd.get('sellerName') || '').trim() || memberName(active),
+            sellerPhone: String(fd.get('sellerPhone') || '').trim() || active.phone,
+            cityAr: cityVal, cityEn: cityVal, descAr: descVal, descEn: descVal,
+            photo: ui.draftPhoto, art: ui.draftArt, active: existing ? existing.active : true
+          };
+          if (apiMode) {
+            try {
+              if (existing) {
+                const res = await apiRequest(`/api/products/${encodeURIComponent(existing.id)}`, { method: 'PUT', body: JSON.stringify(payload) });
+                Object.assign(existing, res.product || res);
+                if (res.log) state.stockLogs.unshift(res.log);
+                showToast(t('toasts.productUpdated'), 'success');
+              } else {
+                const res = await apiRequest('/api/products', { method: 'POST', body: JSON.stringify(Object.assign({ sellerId: active.id }, payload)) });
+                state.products.unshift(res.product || res);
+                if (res.log) state.stockLogs.unshift(res.log);
+                showToast(t('toasts.productCreated'), 'success');
+              }
+            } catch (err) { showToast(err.message, 'error'); return; }
+          } else {
+            if (existing) {
+              const oldStock = existing.stock;
+              Object.assign(existing, payload);
+              if (existing.stock !== oldStock) logStockMovement(existing, 'manual', existing.stock - oldStock, 'Edited');
+              showToast(t('toasts.productUpdated'), 'success');
+            } else {
+              const newProd = Object.assign({ id: 'p-' + Date.now(), sellerId: active.id, createdAt: Date.now() }, payload);
+              state.products.unshift(newProd);
+              logStockMovement(newProd, 'create', newProd.stock, 'New listing');
+              showToast(t('toasts.productCreated'), 'success');
+            }
+            saveLocalState();
+          }
+          clampCartToStock(); hideModal('sellModal'); renderAll();
+        });
+        showModal('sellModal');
+      }
+
+      function openCartModal() {
+        clampCartToStock();
+        const active = getActiveMember();
+        const shipFeeDefault = getShippingFee();
+        const body = document.getElementById('cartModalBody');
+        const items = state.cart.map(ci => { const p = state.products.find(x => x.id === ci.productId); return p ? { p, qty: ci.qty } : null; }).filter(Boolean);
+        const subtotal = items.reduce((s, it) => s + it.p.price * it.qty, 0);
+
+        body.innerHTML = `
+          <div class="p-4 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]"><h2 class="text-lg font-extrabold">${esc(t('cart.title'))}</h2><button type="button" data-close-modal="cartModal" class="w-8 h-8 rounded-full border border-[var(--border)] flex items-center justify-center font-bold">×</button></div>
+            ${items.length === 0 ? `<div class="py-10 text-center space-y-1"><div class="font-bold">${esc(t('cart.empty'))}</div><p class="text-xs text-[var(--muted-foreground)]">${esc(t('cart.emptyDesc'))}</p></div>` : `
+              <div class="space-y-2.5 max-h-56 overflow-y-auto pe-1">
+                ${items.map(({ p, qty }) => `
+                  <div class="flex items-center gap-3 p-2.5 rounded-xl bg-[var(--background)] border border-[var(--card-border)]">
+                    <div class="w-16 h-11 rounded-lg overflow-hidden shrink-0 border border-[var(--border)]">${productVisualHTML(p, '-crt')}</div>
+                    <div class="min-w-0 flex-1"><div class="font-bold text-xs sm:text-sm truncate">${esc(prodTitle(p))}</div><div class="text-xs text-[var(--muted-foreground)] tabular-nums">${esc(formatPrice(p.price))} • ${esc(t('stockBadge.in'))}: ${p.stock}</div></div>
+                    <div class="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--card)] p-0.5 shrink-0">
+                      <button type="button" data-cart-dec="${p.id}" class="w-6 h-6 rounded font-bold">−</button>
+                      <span class="min-w-[20px] text-center text-xs font-bold tabular-nums">${qty}</span>
+                      <button type="button" data-cart-inc="${p.id}" class="w-6 h-6 rounded font-bold">+</button>
+                    </div>
+                    <button type="button" data-cart-rem="${p.id}" class="text-xs text-[var(--error)] font-bold px-1">×</button>
+                  </div>`).join('')}
+              </div>
+              <form id="checkoutForm" class="space-y-3 pt-2 border-t border-[var(--card-border)]">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div><label class="block text-xs font-semibold mb-1">${esc(t('cart.buyerName'))} *</label><input name="buyerName" required value="${esc(memberName(active))}" class="w-full px-3 py-2 text-sm rounded-lg border border-[var(--border)]" /></div>
+                  <div><label class="block text-xs font-semibold mb-1">${esc(t('cart.buyerPhone'))} *</label><input name="buyerPhone" required value="${esc(active.phone)}" class="w-full px-3 py-2 text-sm font-mono rounded-lg border border-[var(--border)]" /></div>
+                  <div class="sm:col-span-2"><label class="block text-xs font-semibold mb-1">${esc(t('cart.buyerCity'))}</label><input name="buyerCity" value="${esc(memberCity(active))}" class="w-full px-3 py-2 text-sm rounded-lg border border-[var(--border)]" /></div>
+                  <div><label class="block text-xs font-semibold mb-1">${esc(t('cart.deliveryMethod'))}</label><select name="deliveryMethod" id="deliveryMethodSel" class="w-full px-3 py-2 text-xs rounded-lg border border-[var(--border)]"><option value="pickup">${esc(t('cart.pickup'))}</option><option value="egyptShip">${esc(t('cart.egyptShip'))} (+${esc(formatPrice(shipFeeDefault))})</option></select></div>
+                  <div><label class="block text-xs font-semibold mb-1">${esc(t('cart.paymentMethod'))}</label><select name="paymentMethod" class="w-full px-3 py-2 text-xs rounded-lg border border-[var(--border)]"><option value="cod">${esc(t('cart.cod'))}</option><option value="vodafone">${esc(t('cart.vodafone'))}</option><option value="instapay">${esc(t('cart.instapay'))}</option><option value="bank">${esc(t('cart.bank'))}</option></select></div>
+                </div>
+                <div class="rounded-xl bg-[var(--background)] border border-[var(--card-border)] p-3 space-y-1 text-sm">
+                  <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">${esc(t('cart.subtotal'))}</span><span class="tabular-nums font-semibold">${esc(formatPrice(subtotal))}</span></div>
+                  <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">${esc(t('cart.shipping'))}</span><span id="shipVal" class="tabular-nums font-semibold">${esc(t('cart.free'))}</span></div>
+                  <div class="flex justify-between pt-1.5 border-t border-[var(--card-border)] font-extrabold text-base"><span>${esc(t('cart.total'))}</span><span id="grandTotalVal" class="tabular-nums text-[var(--primary)]">${esc(formatPrice(subtotal))}</span></div>
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold hover:opacity-90">${esc(t('cart.completeBtn'))}</button>
+              </form>`}
+          </div>`;
+
+        body.querySelector('[data-close-modal="cartModal"]').addEventListener('click', () => hideModal('cartModal'));
+        body.querySelectorAll('[data-cart-dec]').forEach(btn => btn.addEventListener('click', () => {
+          const ci = state.cart.find(i => i.productId === btn.getAttribute('data-cart-dec'));
+          if (!ci) return; ci.qty -= 1; if (ci.qty <= 0) state.cart = state.cart.filter(i => i.productId !== ci.productId);
+          if (!apiMode) saveLocalState(); applyDirection(); openCartModal();
+        }));
+        body.querySelectorAll('[data-cart-inc]').forEach(btn => btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-cart-inc');
+          const ci = state.cart.find(i => i.productId === id), p = state.products.find(x => x.id === id);
+          if (!ci || !p) return;
+          if (ci.qty < p.stock) { ci.qty += 1; if (!apiMode) saveLocalState(); applyDirection(); openCartModal(); }
+          else showToast(t('cart.maxStockHit'), 'warning');
+        }));
+        body.querySelectorAll('[data-cart-rem]').forEach(btn => btn.addEventListener('click', () => {
+          state.cart = state.cart.filter(i => i.productId !== btn.getAttribute('data-cart-rem'));
+          if (!apiMode) saveLocalState(); applyDirection(); openCartModal();
+        }));
+        const delSel = document.getElementById('deliveryMethodSel');
+        if (delSel) delSel.addEventListener('change', () => {
+          const ship = delSel.value === 'egyptShip' ? shipFeeDefault : 0;
+          document.getElementById('shipVal').textContent = ship > 0 ? formatPrice(ship) : t('cart.free');
+          document.getElementById('grandTotalVal').textContent = formatPrice(subtotal + ship);
+        });
+        const form = document.getElementById('checkoutForm');
+        if (form) form.addEventListener('submit', async e => {
+          e.preventDefault();
+          const fd = new FormData(form);
+          const buyerName = String(fd.get('buyerName') || '').trim();
+          const buyerPhone = String(fd.get('buyerPhone') || '').trim();
+          if (!buyerName || !buyerPhone) { showToast(t('cart.missingBuyer'), 'error'); return; }
+          const payload = {
+            buyerName, buyerPhone, buyerCity: String(fd.get('buyerCity') || '').trim(),
+            deliveryMethod: String(fd.get('deliveryMethod')), paymentMethod: String(fd.get('paymentMethod')),
+            items: items.map(({ p, qty }) => ({ productId: p.id, qty }))
+          };
+          if (apiMode) {
+            try {
+              const boot = await apiRequest('/api/orders', { method: 'POST', body: JSON.stringify(payload) });
+              state.products = boot.products; state.orders = boot.orders; state.stockLogs = boot.stockLogs;
+              state.cart = []; hideModal('cartModal'); ui.tab = 'orders'; renderAll(); showToast(t('cart.orderSuccess'), 'success');
+            } catch (err) { showToast(err.message, 'error'); }
+          } else {
+            const shipFee = payload.deliveryMethod === 'egyptShip' ? shipFeeDefault : 0;
+            const orderId = 'ORD-' + Math.floor(1000 + Math.random() * 9000);
+            const orderItems = []; let orderTotal = shipFee;
+            items.forEach(({ p, qty }) => {
+              const aq = Math.min(qty, p.stock);
+              if (aq > 0) {
+                p.stock -= aq; logStockMovement(p, 'sale', -aq, orderId);
+                orderItems.push({ productId: p.id, titleAr: p.titleAr, titleEn: p.titleEn, qty: aq, price: p.price });
+                orderTotal += p.price * aq;
+              }
+            });
+            state.orders.unshift({ id: orderId, date: Date.now(), buyerName, buyerPhone, buyerCity: payload.buyerCity, deliveryMethod: payload.deliveryMethod, paymentMethod: payload.paymentMethod, shippingFee: shipFee, total: orderTotal, items: orderItems });
+            state.cart = []; saveLocalState(); hideModal('cartModal'); ui.tab = 'orders'; renderAll(); showToast(t('cart.orderSuccess'), 'success');
+          }
+        });
+        showModal('cartModal');
+      }
+
+      function openOfferModal(productId) {
+        const p = state.products.find(x => x.id === productId);
+        if (!p) return;
+        const active = getActiveMember();
+        const body = document.getElementById('offerModalBody');
+        body.innerHTML = `
+          <form id="offerForm" class="p-4 sm:p-6 space-y-3.5">
+            <div class="flex items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]"><h2 class="text-base font-extrabold">${esc(t('offer.title'))}</h2><button type="button" data-close-modal="offerModal" class="w-8 h-8 rounded-full border border-[var(--border)] flex items-center justify-center font-bold">×</button></div>
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] text-xs"><div class="font-bold">${esc(prodTitle(p))}</div><div class="text-[var(--muted-foreground)] tabular-nums">${esc(formatPrice(p.price))} • ${esc(t('stockLabel'))}: ${p.stock}</div></div>
+            <div><label class="block text-xs font-semibold mb-1">${esc(t('offer.typeLabel'))}</label><select name="type" class="w-full px-3 py-2 text-sm rounded-lg border border-[var(--border)]"><option value="price">${esc(t('offer.priceOffer'))}</option><option value="trade">${esc(t('offer.tradeOffer'))}</option></select></div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div><label class="block text-xs font-semibold mb-1">${esc(t('offer.amountLabel'))}</label><input name="amount" type="number" min="0" required value="${Math.round(p.price * 0.9)}" class="w-full px-3 py-2 text-sm rounded-lg border border-[var(--border)] tabular-nums" /></div>
+              <div><label class="block text-xs font-semibold mb-1">${esc(t('offer.qtyLabel'))}</label><input name="qty" type="number" min="1" max="${Math.max(1, p.stock)}" value="1" class="w-full px-3 py-2 text-sm rounded-lg border border-[var(--border)] tabular-nums" /></div>
+            </div>
+            <div><label class="block text-xs font-semibold mb-1">${esc(t('offer.tradeDesc'))}</label><textarea name="note" rows="3" class="w-full px-3 py-2 text-sm rounded-lg border border-[var(--border)]"></textarea></div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold hover:opacity-90">${esc(t('offer.submitBtn'))}</button>
+          </form>`;
+        body.querySelector('[data-close-modal="offerModal"]').addEventListener('click', () => hideModal('offerModal'));
+        document.getElementById('offerForm').addEventListener('submit', async e => {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          const payload = {
+            productId: p.id, productTitleAr: p.titleAr, productTitleEn: p.titleEn,
+            sellerId: p.sellerId, buyerName: memberName(active), buyerPhone: active.phone,
+            type: String(fd.get('type')), amount: Number(fd.get('amount')) || 0,
+            qty: Math.max(1, Number(fd.get('qty')) || 1), note: String(fd.get('note') || '').trim()
+          };
+          if (apiMode) {
+            try {
+              const saved = await apiRequest('/api/offers', { method: 'POST', body: JSON.stringify(payload) });
+              state.offers.unshift(saved);
+            } catch (err) { showToast(err.message, 'error'); return; }
+          } else {
+            state.offers.unshift(Object.assign({ id: 'OFR-' + Math.floor(200 + Math.random() * 800), date: Date.now(), status: 'pending' }, payload));
+            saveLocalState();
+          }
+          hideModal('offerModal'); renderNav(); showToast(t('offer.sentMsg'), 'success');
+        });
+        showModal('offerModal');
+      }
+
+      function openInvoiceModal(orderId) {
+        const o = state.orders.find(x => x.id === orderId);
+        if (!o) return;
+        const area = document.getElementById('invoicePrintArea');
+        const sub = (o.items || []).reduce((s, it) => s + Number(it.price) * Number(it.qty), 0);
+        const ship = Number(o.shippingFee !== undefined ? o.shippingFee : Math.max(0, Number(o.total) - sub));
+        area.innerHTML = `
+          <div class="p-5 sm:p-7 space-y-5">
+            <div class="flex items-start justify-between gap-4 pb-4 border-b border-[var(--card-border)]">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center overflow-hidden shrink-0">${logoHTML()}</div>
+                <div>
+                  <div class="font-extrabold text-lg">${esc(appName())}</div>
+                  <div class="text-xs text-[var(--muted-foreground)]">${esc(appSub())}</div>
+                  <div class="text-xs font-mono text-[var(--muted-foreground)]">${esc((state.settings && state.settings.supportWhatsapp) || '')}</div>
+                </div>
+              </div>
+              <div class="text-end">
+                <div class="font-bold text-sm">${esc(t('invoice.title'))}</div>
+                <div class="font-mono text-sm font-extrabold text-[var(--primary)]">${esc(o.id)}</div>
+                <div class="text-xs text-[var(--muted-foreground)]">${esc(formatDate(o.date))}</div>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)]">${esc(t('invoice.buyer'))}</div><div class="font-bold mt-0.5">${esc(o.buyerName)}</div><div class="font-mono">${esc(o.buyerPhone || '-')}</div><div>${esc(o.buyerCity || '-')}</div></div>
+              <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)]">${esc(t('invoice.delivery'))}</div><div class="font-bold mt-0.5">${esc(o.deliveryMethod === 'egyptShip' ? t('cart.egyptShip') : t('cart.pickup'))}</div></div>
+              <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)]">${esc(t('invoice.payment'))}</div><div class="font-bold mt-0.5">${esc(t('cart.' + (o.paymentMethod || 'cod')))}</div></div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm">
+                <thead class="border-b border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+                  <tr>
+                    <th class="py-2 text-start">${esc(t('invoice.item'))}</th>
+                    <th class="py-2 text-center">${esc(t('invoice.qty'))}</th>
+                    <th class="py-2 text-end">${esc(t('invoice.unitPrice'))}</th>
+                    <th class="py-2 text-end">${esc(t('invoice.lineTotal'))}</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[var(--card-border)]">
+                  ${(o.items || []).map(it => {
+                    const nm = state.lang === 'en' ? (it.titleEn || it.titleAr) : (it.titleAr || it.titleEn);
+                    return `<tr><td class="py-2.5">${esc(nm)}</td><td class="py-2.5 text-center tabular-nums">${it.qty}</td><td class="py-2.5 text-end tabular-nums">${esc(formatPrice(it.price))}</td><td class="py-2.5 text-end font-semibold tabular-nums">${esc(formatPrice(it.price * it.qty))}</td></tr>`;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+            <div class="border-t border-[var(--border)] pt-3 space-y-1 text-sm max-w-xs ms-auto">
+              <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">${esc(t('cart.subtotal'))}</span><span class="tabular-nums">${esc(formatPrice(sub))}</span></div>
+              <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">${esc(t('invoice.shipping'))}</span><span class="tabular-nums">${ship > 0 ? esc(formatPrice(ship)) : esc(t('cart.free'))}</span></div>
+              <div class="flex justify-between text-base font-extrabold pt-1.5 border-t border-[var(--card-border)]"><span>${esc(t('invoice.grandTotal'))}</span><span class="tabular-nums text-[var(--primary)]">${esc(formatPrice(o.total))}</span></div>
+            </div>
+            <div class="text-center text-xs text-[var(--muted-foreground)] pt-2">${esc(t('invoice.thanks'))}</div>
+            <div class="flex justify-end gap-2 pt-2 no-print">
+              <button type="button" data-close-modal="invoiceModal" class="px-4 py-2 rounded-lg border border-[var(--border)] text-sm font-semibold">${esc(t('invoice.closeBtn'))}</button>
+              <button type="button" id="doPrintInvoice" class="px-5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold">${esc(t('invoice.printBtn'))}</button>
+            </div>
+          </div>`;
+        area.querySelector('[data-close-modal="invoiceModal"]').addEventListener('click', () => hideModal('invoiceModal'));
+        document.getElementById('doPrintInvoice').addEventListener('click', () => window.print());
+        showModal('invoiceModal');
+      }
+
+      /* ==================== ROOT RENDER & GLOBAL EVENTS ==================== */
+      function renderAll() {
+        applyDirection();
+        renderNav();
+        const c = document.getElementById('viewContainer');
+        if (ui.tab === 'market') renderMarketView(c);
+        else if (ui.tab === 'inventory') renderInventoryView(c);
+        else if (ui.tab === 'myListings') renderMyListingsView(c);
+        else if (ui.tab === 'orders') renderOrdersView(c);
+        else if (ui.tab === 'members') renderMembersView(c);
+        else if (ui.tab === 'settings') renderSettingsView(c);
+      }
+
+      document.getElementById('brandBtn').addEventListener('click', () => { ui.tab = 'market'; renderAll(); });
+      document.getElementById('langToggle').addEventListener('click', () => { state.lang = state.lang === 'ar' ? 'en' : 'ar'; if (!apiMode) saveLocalState(); renderAll(); });
+      document.getElementById('currencyToggle').addEventListener('click', () => { state.currency = state.currency === 'EGP' ? 'USD' : 'EGP'; if (!apiMode) saveLocalState(); renderAll(); });
+      document.getElementById('cartBtn').addEventListener('click', openCartModal);
+      document.getElementById('openSellBtn').addEventListener('click', () => openSellModal(null));
+      document.getElementById('globalSearch').addEventListener('input', e => {
+        ui.search = e.target.value;
+        if (ui.tab !== 'market') { ui.tab = 'market'; renderAll(); }
+        else renderMarketView(document.getElementById('viewContainer'));
+      });
+      ['productModal', 'sellModal', 'cartModal', 'offerModal', 'invoiceModal'].forEach(id => {
+        document.getElementById(id).addEventListener('click', e => { if (e.target.id === id) hideModal(id); });
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') ['productModal', 'sellModal', 'cartModal', 'offerModal', 'invoiceModal'].forEach(hideModal);
+      });
+
+      renderAll();
+      tryConnectBackend();
+    })();
+  </script>
+</body>
+</html>
