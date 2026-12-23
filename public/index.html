@@ -862,7 +862,25 @@
       }
 
       async function apiRequest(url, options) {
-        const res = await fetch(url, Object.assign({ headers: { 'Content-Type': 'application/json' } }, options || {}));
+        const requestOptions = Object.assign({}, options || {});
+        const request = token => {
+          const headers = Object.assign({ 'Content-Type': 'application/json' }, requestOptions.headers || {});
+          if (token) headers.Authorization = 'Bearer ' + token;
+          return fetch(url, Object.assign({}, requestOptions, { headers }));
+        };
+        let token = sessionStorage.getItem('uralAdminPassword') || '';
+        let res = await request(token);
+        if (res.status === 401) {
+          const password = window.prompt(state.lang === 'ar' ? 'أدخل كلمة مرور المالك للمتابعة:' : 'Enter the owner password to continue:');
+          if (!password) throw new Error(state.lang === 'ar' ? 'يلزم تسجيل دخول المالك.' : 'Owner login is required.');
+          token = password;
+          res = await request(token);
+          if (res.status === 401) {
+            sessionStorage.removeItem('uralAdminPassword');
+            throw new Error(state.lang === 'ar' ? 'كلمة مرور المالك غير صحيحة.' : 'Incorrect owner password.');
+          }
+          sessionStorage.setItem('uralAdminPassword', token);
+        }
         const data = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
         return data;
@@ -1090,7 +1108,22 @@
           }"><span>${esc(tab.label)}</span>${tab.badge ? `<span class="px-1.5 py-0.5 rounded-full text-xs leading-none tabular-nums ${active ? 'bg-black/20 text-inherit' : 'bg-[var(--background)] border border-[var(--border)]'}" style="${active ? '' : `color:${tab.badgeColor}`}">${tab.badge}</span>` : ''}</button>`;
         }).join('');
         nav.querySelectorAll('[data-tab]').forEach(btn => {
-          btn.addEventListener('click', () => { ui.tab = btn.getAttribute('data-tab'); renderAll(); });
+          btn.addEventListener('click', async () => {
+            const nextTab = btn.getAttribute('data-tab');
+            if (apiMode && nextTab === 'orders') {
+              try {
+                const boot = await apiRequest('/api/admin/bootstrap');
+                state.orders = boot.orders || [];
+                state.offers = boot.offers || [];
+                state.stockLogs = boot.stockLogs || [];
+              } catch (err) {
+                showToast(err.message, 'error');
+                return;
+              }
+            }
+            ui.tab = nextTab;
+            renderAll();
+          });
         });
       }
 

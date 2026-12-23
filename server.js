@@ -14,6 +14,11 @@ const DATA_DIR = path.resolve(process.env.DATA_DIR || path.join(ROOT, 'data'));
 const UPLOADS_DIR = path.resolve(process.env.UPLOADS_DIR || path.join(ROOT, 'uploads'));
 const DB_PATH = path.join(DATA_DIR, 'mizo_ural.db');
 const MAX_BODY_BYTES = 10 * 1024 * 1024; // 10MB for base64 image uploads
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
+
+if (ADMIN_PASSWORD.length < 32) {
+  throw new Error('ADMIN_PASSWORD must be set to a random secret of at least 32 characters');
+}
 
 for (const dir of [PUBLIC_DIR, DATA_DIR, UPLOADS_DIR]) {
   fs.mkdirSync(dir, { recursive: true });
@@ -261,6 +266,20 @@ function getBootstrap() {
   };
 }
 
+function getPublicBootstrap() {
+  const data = getBootstrap();
+  return { ...data, orders: [], offers: [], stockLogs: [] };
+}
+
+function requireAdmin(req, res) {
+  const match = /^Bearer (.+)$/i.exec(req.headers.authorization || '');
+  const supplied = Buffer.from(match ? match[1] : '');
+  const expected = Buffer.from(ADMIN_PASSWORD);
+  if (supplied.length === expected.length && crypto.timingSafeEqual(supplied, expected)) return true;
+  sendJson(res, 401, { error: 'Owner password required' });
+  return false;
+}
+
 function saveBase64Image(dataUrl, prefix) {
   if (!dataUrl || typeof dataUrl !== 'string') return '';
   if (dataUrl.startsWith('/uploads/')) return dataUrl;
@@ -288,7 +307,7 @@ function sendJson(res, status, data) {
     'Content-Type': 'application/json; charset=utf-8',
     'Access-Control-Allow-Origin': '*',
     'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type'
+    'Access-Control-Allow-Headers': 'Content-Type, Authorization'
   });
   res.end(body);
 }
@@ -339,7 +358,7 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(204, {
       'Access-Control-Allow-Origin': '*',
       'Access-Control-Allow-Methods': 'GET, POST, PUT, DELETE, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type'
+      'Access-Control-Allow-Headers': 'Content-Type, Authorization'
     });
     return res.end();
   }
@@ -357,10 +376,16 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (pathname === '/api/bootstrap' && req.method === 'GET') {
+      return sendJson(res, 200, getPublicBootstrap());
+    }
+
+    if (pathname === '/api/admin/bootstrap' && req.method === 'GET') {
+      if (!requireAdmin(req, res)) return;
       return sendJson(res, 200, getBootstrap());
     }
 
     if (pathname === '/api/settings' && req.method === 'PUT') {
+      if (!requireAdmin(req, res)) return;
       const b = await readJsonBody(req);
       const cur = getSettings();
       const logo = b.logoData ? saveBase64Image(b.logoData, 'logo') : (b.logoData === '' ? '' : cur.logoData);
@@ -384,6 +409,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (pathname === '/api/products' && req.method === 'POST') {
+      if (!requireAdmin(req, res)) return;
       const b = await readJsonBody(req);
       const titleAr = String(b.titleAr || '').trim();
       const price = Number(b.price);
@@ -429,6 +455,7 @@ const server = http.createServer(async (req, res) => {
 
     const prodStockMatch = pathname.match(/^\/api\/products\/([^/]+)\/stock$/);
     if (prodStockMatch && req.method === 'POST') {
+      if (!requireAdmin(req, res)) return;
       const id = decodeURIComponent(prodStockMatch[1]);
       const b = await readJsonBody(req);
       const cur = db.prepare('SELECT * FROM products WHERE id = ?').get(id);
@@ -444,6 +471,7 @@ const server = http.createServer(async (req, res) => {
 
     const prodMatch = pathname.match(/^\/api\/products\/([^/]+)$/);
     if (prodMatch && req.method === 'PUT') {
+      if (!requireAdmin(req, res)) return;
       const id = decodeURIComponent(prodMatch[1]);
       const cur = db.prepare('SELECT * FROM products WHERE id = ?').get(id);
       if (!cur) return sendJson(res, 404, { error: 'Product not found' });
@@ -483,6 +511,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (prodMatch && req.method === 'DELETE') {
+      if (!requireAdmin(req, res)) return;
       const id = decodeURIComponent(prodMatch[1]);
       db.prepare('DELETE FROM products WHERE id = ?').run(id);
       return sendJson(res, 200, { ok: true });
@@ -525,7 +554,7 @@ const server = http.createServer(async (req, res) => {
         db.exec('ROLLBACK');
         return sendJson(res, 409, { error: err.message });
       }
-      return sendJson(res, 201, getBootstrap());
+      return sendJson(res, 201, getPublicBootstrap());
     }
 
     if (pathname === '/api/offers' && req.method === 'POST') {
@@ -556,6 +585,7 @@ const server = http.createServer(async (req, res) => {
 
     const offerDecMatch = pathname.match(/^\/api\/offers\/([^/]+)\/decision$/);
     if (offerDecMatch && req.method === 'POST') {
+      if (!requireAdmin(req, res)) return;
       const id = decodeURIComponent(offerDecMatch[1]);
       const b = await readJsonBody(req);
       const decision = b.decision === 'accepted' ? 'accepted' : 'rejected';
@@ -609,6 +639,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (pathname === '/api/reset' && req.method === 'POST') {
+      if (!requireAdmin(req, res)) return;
       seedDatabase();
       return sendJson(res, 200, getBootstrap());
     }

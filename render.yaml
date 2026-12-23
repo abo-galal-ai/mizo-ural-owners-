@@ -6,10 +6,14 @@ services:
     healthCheckPath: /api/health
     autoDeploy: true
     envVars:
+      - key: NODE_ENV
+        value: production
       - key: DATA_DIR
         value: /storage/data
       - key: UPLOADS_DIR
         value: /storage/uploads
+      - key: ADMIN_PASSWORD
+        sync: false
     # Note: To persist SQLite DB & uploaded images across restarts on Render,
     # upgrade plan to "starter" and uncomment the disk block below:
     # disk:
