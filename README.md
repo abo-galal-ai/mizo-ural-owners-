@@ -65,6 +65,21 @@ docker run -d -p 3000:3000 -v mizo_ural_storage:/storage --name mizo-ural mizo-u
 | `PUT /api/settings` | حفظ الإعدادات والشعار والموديلات |
 | `POST /api/reset` | إعادة ضبط البيانات التجريبية |
 
+## مخطط Supabase للإعلانات والإدارة
+
+ملف الهجرة `supabase/migrations/20261225102519_create_listings_and_admin.sql` ينشئ:
+- جدولًا لحسابات الإدارة.
+- جدولًا للإعلانات وحالاته `pending` و`approved` و`rejected`.
+- فهارس للبحث حسب الحالة والبائع.
+- سياسات RLS لإضافة البائع للإعلانات، وعرض الإعلانات المقبولة، وإدارة الإعلانات من حسابات مسجلة في `admin_users`.
+
+لتطبيقه:
+1. ثبّت Supabase CLI إذا لم يكن مثبتًا.
+2. اربط المشروع عبر `supabase link --project-ref <PROJECT_REF>`.
+3. نفّذ `supabase db push`.
+
+لمنح أحد المستخدمين صلاحيات الإدارة، أضف `auth.users.id` الخاص به إلى جدول `public.admin_users`. نفّذ هذا الإدخال باستخدام Dashboard SQL أو service role فقط؛ لا توجد سياسة تسمح للمستخدم العادي بإضافته بنفسه.
+
 ## النسخ الاحتياطي
 لأخذ نسخة احتياطية من الخادم، انسخ الملف:
 - `data/mizo_ural.db`
